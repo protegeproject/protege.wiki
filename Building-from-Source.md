@@ -8,6 +8,6 @@ To follow this step-by-step guide, you must have [Maven](http://maven.apache.org
 
 Once the build completes, a usable Protege Desktop installation will have been created in:
 
-`protege/protege-distribution/target/protege-distribution-${version}-bin/Protege`
+`protege/protege-distribution/target/protege-distribution-${version}-bin/Protege_5.0_beta`
 
 Use the run.bat or run.sh scripts to launch Protege Desktop.
