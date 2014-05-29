@@ -4,9 +4,9 @@ To follow this step-by-step guide, you must have [Maven](http://maven.apache.org
 
 * Get a copy of the Protege Desktop source code, i.e., "git clone [https://github.com/protegeproject/protege.git](https://github.com/protegeproject/protege.git) protege".
 * Change into the protege directory.
-* Type mvn clean install.
+* Type `mvn clean install`.
 
-Once the build completes, a usable Protege Desktop installation will have been created in:
+Once the build completes, a Protege Desktop distribution is available in the following directory:
 
 `protege/protege-distribution/target/protege-distribution-${version}-bin/Protege_5.0_beta`
 
