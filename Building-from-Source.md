@@ -2,7 +2,12 @@ Details the steps necessary to download the Protege Desktop source code, and bui
 
 To follow this step-by-step guide, you must have [Maven](http://maven.apache.org/) and [Git](http://git-scm.com/) installed.
 
-* Get a copy of the Protege Desktop source code, i.e., "git clone [https://github.com/protegeproject/protege.git](https://github.com/protegeproject/protege.git) protege".
+* Get a copy of the Protege Desktop source code by typing in a console:
+
+```
+git clone [https://github.com/protegeproject/protege.git](https://github.com/protegeproject/protege.git) protege
+```
+
 * Change into the protege directory.
 * Type `mvn clean package`.
 
