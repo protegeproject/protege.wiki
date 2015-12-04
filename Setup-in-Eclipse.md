@@ -87,3 +87,11 @@ Optionally, you may also set the following arguments in Arguments:
 -Dfile.encoding=UTF-8
 ```
 Make sure you replace the "protege-5.0.0-beta-18-SNAPSHOT" in the path names with the version you are using.
+
+The launcher should look like:
+
+![Protege launcher Main tab]()
+![Protege launcher Arguments tab]()
+
+Then, run the launcher, and Protege should start. 
+
