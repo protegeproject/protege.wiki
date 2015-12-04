@@ -18,7 +18,7 @@ This guide will assume that you will get the source code in a directory called `
 
 ```cd protege```
 
-* **Build Protege** Type in a console:
+* **Build Protege**. Type in a console:
 
 ```mvn clean package```
 
@@ -78,7 +78,7 @@ It is very important to **set the working directory** to be the target folder wh
 Working directory: ${workspace_loc:protege-desktop/target/protege-5.0.0-beta-18-SNAPSHOT-platform-independent/Protege-5.0.0-beta-18-SNAPSHOT}
 ```
 
-Optionally, you may also set the following arguments in Arguments:
+Optionally, you may also set the following arguments in "VM Arguments":
 ```
 -Dlogback.configurationFile=${workspace_loc:protege-desktop/target/protege-5.0.0-beta-18-SNAPSHOT-platform-independent/Protege-5.0.0-beta-18-SNAPSHOT}/conf/logback.xml 
 
