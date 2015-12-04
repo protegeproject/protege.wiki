@@ -5,3 +5,38 @@ This page describes how to setup Protege in Eclipse for development. This page i
 * [git] (https://git-scm.com/)
 * [Maven] (https://maven.apache.org/)
 * [Java 1.8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) or later -- required starting with Protege 5.0 beta 18.
+
+### Get and build the source code ###
+
+This guide will assume that you will get the source code in a directory called `protege`. 
+
+* 1. Clone Protege source code from github. Type in a console:
+
+```git clone https://github.com/protegeproject/protege.git protege```
+
+* 2. Change to the protege directory. Type in the console:
+
+```cd protege```
+
+* 3. Build Protege. Type in a console:
+
+```mvn clean package```
+
+After the build completes, a Protege Desktop distribution will be available in the following directory:
+`protege/protege-distribution/target/protege-${version}-platform-independent-bin/Protege-${version}`
+
+for example,
+`protege-distribution/target/protege-5.0.0-beta-18-SNAPSHOT-platform-independent/Protege-5.0.0-beta-18-SNAPSHOT`
+
+In the end, you will get a structure for the protege folder, similar to this:
+```
+protege
+   + protege-common
+   + protege-desktop
+   + protege-editor-core   
+   + protege-editor-owl
+   + protege-launcher
+   license.txt
+   pom.xml
+   README.md
+``` 
