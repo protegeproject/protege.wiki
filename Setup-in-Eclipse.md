@@ -10,15 +10,15 @@ This page describes how to setup Protege in Eclipse for development. This page i
 
 This guide will assume that you will get the source code in a directory called `protege`. 
 
-* 1. Clone Protege source code from github. Type in a console:
+* **Clone Protege** source code from github. Type in a console:
 
 ```git clone https://github.com/protegeproject/protege.git protege```
 
-* 2. Change to the protege directory. Type in the console:
+* **Change to the protege directory**. Type in the console:
 
 ```cd protege```
 
-* 3. Build Protege. Type in a console:
+* **Build Protege** Type in a console:
 
 ```mvn clean package```
 
@@ -43,10 +43,16 @@ protege
 
 ### Setup the projects in Eclipse ###
 
-* Start Eclipse, optionally create a new workspace (e.g., File menu -> Switch workspace -> select a new folder name for the new workspace)
+* **Start Eclipse**, optionally create a new workspace (e.g., File menu -> Switch workspace -> select a new folder name for the new workspace)
 
-* Import the pom files: File menu -> Import -> select Maven -> Existing Maven projects
+* **Import the pom files**: File menu -> Import -> select Maven -> Existing Maven projects
 
 In the dialog, select as root folder the protege folder that you just cloned before. Eclipse will find the master pom, as well as all the pom files from the subfolders. It will look like this:
 
 ![Import the pom files into Eclipse](https://stanford.box.com/s/dinulpgco8h9mthnkyvljycq70igin3d)
+
+* **Click on Finish**, and Eclipse will create individual projects for each subfolder, it will link them to maven and github. After this step, the projects in Eclipse will look like this:
+
+![Imported projects in Eclipse]()
+
+* **Update Maven projects**: Right-click on any project -> Maven -> Update Project ... -> select all projects, click OK. This step should fix any errors that you might have gotten after the import. Remember to update projects, each time you do a change in the pom file.
