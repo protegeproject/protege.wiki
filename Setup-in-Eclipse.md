@@ -91,10 +91,12 @@ Make sure you replace the "protege-5.0.0-beta-18-SNAPSHOT" in the path names wit
 The launcher should look like:
 
 Main Tab:
+
 ![Protege launcher Main tab](https://github.com/protegeproject/github-wiki-resources/blob/master/protege/Developer-Documentation/launcherMain.png)
 
 Arguments tab:
+
 ![Protege launcher Arguments tab](https://github.com/protegeproject/github-wiki-resources/blob/master/protege/Developer-Documentation/launcherArgs.png)
 
-Then, run the launcher, and Protege should start. 
+Then, **run the launcher**, and Protege should start. 
 
