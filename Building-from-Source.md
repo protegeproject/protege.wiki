@@ -5,7 +5,7 @@ To follow this step-by-step guide, you must have [Maven](http://maven.apache.org
 * Get a copy of the Protege Desktop source code by typing in a console:
 
 ```
-git clone [https://github.com/protegeproject/protege.git](https://github.com/protegeproject/protege.git) protege
+git clone https://github.com/protegeproject/protege.git protege
 ```
 
 * Change into the protege directory.
