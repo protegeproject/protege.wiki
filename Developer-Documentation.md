@@ -6,4 +6,4 @@ To build a full Protege distribution from source, please visit the [Building fro
 
 ### Setup Protege in Eclipse ###
 
-To setup Protege in Eclipse, please visit the [Setup in Eclipse](/protegeproject/protege/wiki/Setup-in-Eclipse] page. This page is most useful for Protege developers, who work on the core system. If you are interested in developing a plugin, please visit the [Develop a Plugin](/protegeproject/protege/wiki/Develop-a-Plugin] page.
+To setup Protege in Eclipse, please visit the [Setup in Eclipse](/protegeproject/protege/wiki/Setup-in-Eclipse) page. This page is most useful for Protege developers, who work on the core system. If you are interested in developing a plugin, please visit the [Develop a Plugin](/protegeproject/protege/wiki/Develop-a-Plugin) page.
