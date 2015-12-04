@@ -40,3 +40,13 @@ protege
    pom.xml
    README.md
 ``` 
+
+### Setup the projects in Eclipse ###
+
+* Start Eclipse, optionally create a new workspace (e.g., File menu -> Switch workspace -> select a new folder name for the new workspace)
+
+* Import the pom files: File menu -> Import -> select Maven -> Existing Maven projects
+
+In the dialog, select as root folder the protege folder that you just cloned before. Eclipse will find the master pom, as well as all the pom files from the subfolders. It will look like this:
+
+![Import the pom files into Eclipse](https://stanford.box.com/s/dinulpgco8h9mthnkyvljycq70igin3d)
