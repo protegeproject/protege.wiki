@@ -1,0 +1,1 @@
+This page describes how to setup Protege in Eclipse for development.
