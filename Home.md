@@ -6,7 +6,7 @@ To read more about **Protege's features**, please visit the Protege [home page](
 
 The latest version of Protege can be [downloaded](http://protege.stanford.edu/products.php#desktop-protege) from the Protege website, or from [github](https://github.com/protegeproject/protege/releases).
 
-The **Developer Documentation** is included in this wiki.
+The [Developer Documentation](https://github.com/protegeproject/protege/wiki/Developer-Documentation) is included in this wiki.
 
 **Looking for support?** Please ask questions on the [protege-user](http://protege.stanford.edu/support.php) or [protege-dev](http://protege.stanford.edu/support.php) mailing lists. If you found a bug or would like to request a feature, you may also use [this issue tracker](https://github.com/protegeproject/protege/issues).
 
