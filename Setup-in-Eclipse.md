@@ -56,3 +56,34 @@ In the dialog, select as root folder the protege folder that you just cloned bef
 ![Imported projects in Eclipse]()
 
 * **Update Maven projects**: Right-click on any project -> Maven -> Update Project ... -> select all projects, click OK. This step should fix any errors that you might have gotten after the import. Remember to update projects, each time you do a change in the pom file.
+
+### Run Protege from Eclipse ###
+
+* **Create a lancher**: Run menu -> Run Configurations ... -> select Java Application -> click on the Create new launcher icon.
+
+* **Configure the launcher** the following way:
+
+Main tab:
+```
+Name: Protege launcher (or something else)
+Project: protege-launcher
+Main class: org.protege.osgi.framework.Launcher
+```
+
+Arguments tab:
+
+It is very important to **set the working directory** to be the target folder where the protege distribution was built.
+
+```
+Working directory: ${workspace_loc:protege-desktop/target/protege-5.0.0-beta-18-SNAPSHOT-platform-independent/Protege-5.0.0-beta-18-SNAPSHOT}
+```
+
+Optionally, you may also set the following arguments in Arguments:
+```
+-Dlogback.configurationFile=${workspace_loc:protege-desktop/target/protege-5.0.0-beta-18-SNAPSHOT-platform-independent/Protege-5.0.0-beta-18-SNAPSHOT}/conf/logback.xml 
+
+-DentityExpansionLimit=100000000
+
+-Dfile.encoding=UTF-8
+```
+Make sure you replace the "protege-5.0.0-beta-18-SNAPSHOT" in the path names with the version you are using.
