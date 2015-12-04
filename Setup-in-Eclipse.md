@@ -49,11 +49,11 @@ protege
 
 In the dialog, select as root folder the protege folder that you just cloned before. Eclipse will find the master pom, as well as all the pom files from the subfolders. It will look like this:
 
-![Import the pom files into Eclipse](https://stanford.box.com/s/dinulpgco8h9mthnkyvljycq70igin3d)
+![Import the pom files into Eclipse](https://github.com/protegeproject/github-wiki-resources/blob/master/protege/Developer-Documentation/importProjects.png)
 
 * **Click on Finish**, and Eclipse will create individual projects for each subfolder, it will link them to maven and github. After this step, the projects in Eclipse will look like this:
 
-![Imported projects in Eclipse]()
+![Imported projects in Eclipse](https://github.com/protegeproject/github-wiki-resources/blob/master/protege/Developer-Documentation/imporedProjectsInEclipse.png)
 
 * **Update Maven projects**: Right-click on any project -> Maven -> Update Project ... -> select all projects, click OK. This step should fix any errors that you might have gotten after the import. Remember to update projects, each time you do a change in the pom file.
 
@@ -90,8 +90,8 @@ Make sure you replace the "protege-5.0.0-beta-18-SNAPSHOT" in the path names wit
 
 The launcher should look like:
 
-![Protege launcher Main tab]()
-![Protege launcher Arguments tab]()
+![Protege launcher Main tab](https://github.com/protegeproject/github-wiki-resources/blob/master/protege/Developer-Documentation/launcherMain.png)
+![Protege launcher Arguments tab](https://github.com/protegeproject/github-wiki-resources/blob/master/protege/Developer-Documentation/launcherArgs.png)
 
 Then, run the launcher, and Protege should start. 
 
