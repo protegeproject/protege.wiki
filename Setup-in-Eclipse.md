@@ -65,7 +65,11 @@ In the dialog, select as root folder the protege folder that you just cloned bef
 
 1) **Create a new launch configuration**: At the menubar select "Run -> Run Configurations ...". The selection will open a dialog window called "Run Configurations".
 
-Look at the left tree panel and select "Java Application" and continue clicking at the upper left corner, the "New launcher configuration" icon. The right panel will immediately show you a new configuration form. Put a name for our new launcher, e.g., "Launch Protege 5.0".
+Look at the left tree panel and select "Java Application" and continue clicking at the upper left corner, the "New launcher configuration" icon. The right panel will immediately show you a new configuration form. Put a name for this new configuration, e.g., "Launch Protege 5.0".
+
+_Screenshot_:
+
+<img src="https://github.com/protegeproject/github-wiki-resources/blob/master/protege/Developer-Documentation/runConfigurationsDialog.png" width="800"/>
 
 2) **Configure the launcher** by filling in each tab as showed below:
 
@@ -75,7 +79,7 @@ Fill in the fields as scripted below:
 * Project: `protege-launcher`
 * Main class: `org.protege.osgi.framework.Launcher`
 
-Screenshot:
+_Screenshot_:
 
 <img src="https://github.com/protegeproject/github-wiki-resources/blob/master/protege/Developer-Documentation/mainTabForm.png" width="800"/>
 
@@ -92,7 +96,7 @@ Fill in the fields as scripted below:
 
 NOTE: Make sure you replace the `protege-5.1.1-SNAPSHOT` label according to the version you are working on.
 
-Screenshot:
+_Screenshot_:
 
 <img src="https://github.com/protegeproject/github-wiki-resources/blob/master/protege/Developer-Documentation/argumentTabForm.png" width="800"/>
 
@@ -104,7 +108,7 @@ Add the executable JARs for Protege to run:
 * Select both `org.apache.felix.main.jar` and `protege-launcher.jar`
 * Click "OK"
 
-Screenshot:
+_Screenshot_:
 
 <img src="https://github.com/protegeproject/github-wiki-resources/blob/master/protege/Developer-Documentation/classpathTabForm.png" width="800"/>
 
