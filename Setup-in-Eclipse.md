@@ -10,7 +10,7 @@ This page describes how to setup Protege in Eclipse for development. This page i
 
 This guide will assume that you will get the source code in a directory called `protege`. 
 
-1) **Clone Protege** source code from github. Type in a console:
+1) **Clone Protege** source code from GitHub. Type in a console:
 
 ```
 git clone https://github.com/protegeproject/protege.git
@@ -78,6 +78,7 @@ _Screenshot_:
 Fill in the fields as scripted below:
 * Project: `protege-launcher`
 * Main class: `org.protege.osgi.framework.Launcher`
+* Add a check mark for the two options for including system libraries and inherited mains when searching the main class.
 
 _Screenshot_:
 
