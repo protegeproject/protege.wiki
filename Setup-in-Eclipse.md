@@ -115,7 +115,7 @@ _Screenshot_:
 
 3) Select "Apply" at the bottom right corner and continue select "Run".
 
-If Protege opens then congratulation you are now able to run Protege from Eclipse. If you want in the debug mode then use the "Debug" icon in Eclipse using the same configuration.
+If Protege opens then congratulation you are now able to run Protege from Eclipse. If you want to run in the debug mode then use the "Debug" icon in Eclipse by applying the same configuration.
 
 ## Caveats
 This way of running and debugging Protege in Eclipse will likely not work with hotspot replace. If you make a change in the code, you would have to run a ```maven clean package```, then refresh the projects in Eclipse, so that the changes take effect. The positive side of this launcher configuration is that it corresponds exactly to how Protege would run from the distribution.
