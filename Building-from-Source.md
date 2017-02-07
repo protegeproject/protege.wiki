@@ -2,21 +2,26 @@ Details the steps necessary to download the Protege Desktop source code, and bui
 
 To follow this step-by-step guide, you must have [Maven](http://maven.apache.org/) and [Git](http://git-scm.com/) installed.
 
-* Get a copy of the Protege Desktop source code by typing in a console:
+1) **Clone Protege** source code from Github. Type in a console:
 
 ```
-git clone https://github.com/protegeproject/protege.git protege
+git clone https://github.com/protegeproject/protege.git
 ```
 
-* Change into the protege directory.
-* Type `mvn clean package`.
+2) **Change to the protege directory**. Type in the console:
+
+```
+cd protege
+```
+
+3) **Build Protege**. Type in a console:
+
+```
+mvn clean package
+```
 
 After the build completes, a Protege Desktop distribution will be available in the following directory:
+`protege/protege-distribution/target/protege-${version}-platform-independent-bin/Protege-${version}`. As an example, you may find the distribution packages are at
+`protege-distribution/target/protege-5.1.1-SNAPSHOT-platform-independent/Protege-5.1.1-SNAPSHOT`
 
-`protege/protege-distribution/target/protege-${version}-platform-independent-bin/Protege-${version}`
-
-for example
-
-`protege-distribution/target/protege-5.0.0-beta-18-SNAPSHOT-platform-independent/Protege-5.0.0-beta-18-SNAPSHOT`
-
-Use the run.bat or run.sh scripts to launch Protege Desktop.
+Use the `run.bat` or `run.sh` scripts to launch Protege Desktop.
