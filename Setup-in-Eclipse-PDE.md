@@ -1,0 +1,173 @@
+This page describes how to setup Protege in Eclipse using the Plug-in Development Environment (PDE). This method is slightly more complicated than the [[setup without PDE|Setup-in-Eclipse]], however, it has an advantage that one does not generally need to run maven once the project has been imported. In particular, incremental compilation and hot code replace in the debugger should work like for ordinary java projects in Eclipse. This setup is particularly useful for those who develop and debug the main Protege components, but can also be used for developing Protege plugins. 
+
+These following screenshots were taken with Eclipse Neon on Mac OS X (El Capitan). These instructions were also tested on Linux Mint Cinnamon and Windows 10.
+
+# Prerequisites
+
+* Eclipse IDE for Java Developers 
+
+Specifically these components are necessary: Java IDE, Git client, Maven integration for Eclipse
+
+* PDE (Plug-in Development Environment)
+
+To obtain PDE, in the top menu, select "Help" > "Install New Software". 
+
+[[https://github.com/marvinki/verbalizer/blob/master/screenshots/installing-software.png]]
+
+Search for PDE, select it and click "Next". In the next window "Install Details", click "Next". Accept the license agreement and select "Finish". You will need to restart Eclipse.
+
+[[https://github.com/marvinki/verbalizer/blob/master/screenshots/screen-pde.png]]
+
+* ANSI Escape in Console (for coloured Protege log messages in Eclipse console) [optional]
+
+To install go to "Help" > "Eclipse Marketplace".
+
+Search for "ANSI Escape in Console". When found, click "Install".
+
+Alternatively, go to "Help" > "Install New Software". "Add" the URL 
+
+     http://www.mihai-nita.net/eclipse
+
+and select this to "work with". If necessary, uncheck the box "Group items by category" in the "Details" section. Now the "Ansi Console" can be selected and installed.
+
+# Clone Protégé in Eclipse
+
+Click on the "open perspective" icon in the upper right.
+
+[[https://github.com/marvinki/verbalizer/blob/master/screenshots/perspective.png]]
+
+Select the "Git" perspective. Choose "clone a git repository" and enter as URI 
+
+    https://github.com/protegeproject/protege.git
+
+Click "Next", and "Next" again in the "Branch Selection" dialog. In the "Local Destination" dialog, select a suitable destination directory and select "Finish". Finally, switch back to the "Java" perspective (the icon with the "J" on the top right). 
+
+# Import the Protégé Projects to Eclipse workspace
+
+In the top menu of Eclipse, select File > Import > Maven > Existing Maven Projects, click "Next". 
+
+[[https://github.com/marvinki/verbalizer/blob/master/screenshots/import-maven.png]]
+
+In the "Maven Projects" dialog, indicate as "Root Directory" the directory where Protégé was cloned in the previous step, then click "Finish".
+
+[[https://github.com/marvinki/verbalizer/blob/master/screenshots/maven-projects.png]]
+
+# Compile Protégé 
+
+Rightclick on protege-parent in the package explorer, select "Maven" > "Select Maven Profiles".
+
+[[https://github.com/marvinki/verbalizer/blob/master/screenshots/maven-profile-sel.png]]
+
+Tick "ide" and click "Ok".
+
+[[https://github.com/marvinki/verbalizer/blob/master/screenshots/maven-profile.png]]
+
+Now right-click on protege-parent again, select "Run as" and choose "Maven install".
+
+# Import other Protégé bundles to Eclipse workspace
+
+In the top menu, select
+
+    File > Import > Plug-in Development > Plug-ins and Fragments
+
+(if you do not see "Plug-in Development" under File > Import then most likely Eclipse PDE is not installed)
+
+[[https://github.com/marvinki/verbalizer/blob/master/screenshots/select-plugin-import.png]]
+
+In the field "Import from > Directory", select the following directory in the location where Protégé was cloned:
+
+    protege/protege-desktop/target/protege-${version}-platform-independent/Protege-${version}/bundles
+
+Under "Plug-ins and Fragments to Import" tick the first option:
+* "Select from all plug-ins and fragments found at the specified location"
+Under "Import As" tick the first option
+* "Binary projects" 
+
+Click "Next". 
+
+[[https://github.com/marvinki/verbalizer/blob/master/screenshots/plugin-import.png]]
+
+Then move all Plug-ins from the left to the right window except for those that start with
+
+org.protege.
+
+(those will be used from the Eclipse workspace and Eclipse installation)
+
+Press "Finish".
+
+[[https://github.com/marvinki/verbalizer/blob/master/screenshots/thirdparty-selection.png]]
+
+There might be errors (exclamation marks on the new projects in Eclipse) due to cyclic dependencies involving bundle slf4j.api, those can be changed to warnings in Preferences > Java > Compiler > Building > Build path problems > Circular dependencies)
+
+[[https://github.com/marvinki/verbalizer/blob/master/screenshots/circular.png]]
+
+# Convert the main Protege projects to bundles
+
+For each of the projects protege-common, protege-editor-core, protege-editor-owl:
+* In the left panel, right click on the project: Configure > Convert to Plug-in Projects.
+
+[[https://github.com/marvinki/verbalizer/blob/master/screenshots/convert-pde.png]]
+
+Then click "Finish".
+
+[[https://github.com/marvinki/verbalizer/blob/master/screenshots/convert-pde-2.png]]
+
+# Restore Maven Dependencies 
+
+Maven Dependencies on the classpath get deleted when the project is converted to the Plug-in Projects. To restore them,right click on protege-parent: Maven > Update Project... > OK
+
+# Remove Plug-in Dependencies [optional]
+
+Now the classpath of each Protege project converted to Plug-in Projects will contain both `Plug-in Dependencies` and `Maven Dependencies`. However, all `Plug-in Dependencies` should be already provided in `Maven Dependencies`. To avoid unnecessary duplicates on the classpath, we can remove `Plug-in Dependencies` completely: right click on the project > Properties > Java Build Path > select `Plug-in Dependencies` > click Remove
+
+# Fix a problem with org.apache.commons.io bundle version numbers
+
+In the org.apache.commons.io package, select the "Referenced Libraries" folder and click on commons-io.jar -> META-INF -> MANIFEST.MF. Select the part that starts with "Export-Package:" and copy it to the (other) META-INF/MANIFEST.MF file that is located at the root of the org.apache.commons.io package. (Apparently, when importing the bundle, the newly created manifest is generated with different version numbers than those that are included in the original manifest.)
+
+After this step there should be no errors in eclipse workspace (no red marks).
+
+# Avoid multiple inclusion of sl4f on classpath
+
+Go to the META-INF/MANIFEST.MF file in the bundle ch.qos.logback.classic and delete the line:
+    Bundle-ClassPath: logback-classic.jar
+
+If this is not done later there can be warning messages on the console: `SLF4J: Class path contains multiple SLF4J bindings.` It appears that Eclipse finds logback-classic.jar two times: once on the classpath Plug-in Dependencies and second time in the MANIFEST.MF file.
+
+# Create Protégé run/debug configuration
+
+In the top menu, select
+
+     Run > Run Configurations... > OSGi Framework > (right click) > New
+
+Now deselect all Target Platform bundles. Select all workspace bundles that were added in the previous steps. Set all their start levels to default, set the default start level to 1 and the default auto-start to true (upper right corner in the screenshot below). 
+
+[[https://github.com/marvinki/verbalizer/blob/master/screenshots/osgi-config.png]]
+
+In the arguments tab, remove all existing entries and supply as program arguments
+
+    -nosplash
+
+and as VM arguments
+
+    -Xms250M -Xmx1G -Dosgi.noShutdown=true -Dlogback.configurationFile=${workspace_loc:protege-desktop/src/main/logging/conf/logback.xml} -Declipse.ignoreApp=true
+
+[[https://github.com/marvinki/verbalizer/blob/master/screenshots/arguments.png]]
+
+Now start Protégé using Run.
+
+[[https://github.com/marvinki/verbalizer/blob/master/screenshots/protege-up.png]]
+
+You can also provide a better name for the configuration, e.g., `Protege 5`. Once the configuration has been created and used, it is accessible from the Run menu as well as the Run and Debug history.
+
+# Troubleshooting
+
+### Compilation errors
+If after changes you have compile errors or missing required dependencies, try the following steps:
+
+1. Refresh projects in the workspace: File > Refresh or F5
+2. Update maven configuration: Right click on a project > Maven > Update Project... > Add out-of-date > OK
+
+### Runtime errors
+If after changes Protege does not start when running the configuration or you see some `ClassNotFoundException` on the console for the classes that should be on the classpath, or some Protege plugins are not working, try the following:
+
+1. Copy the run configuration: Run > Run Configurations > right click on the Protege configuration created on the last step > Duplicate. Once the configuration has been copied, the previous configuration can be removed. You can also change the name of the new configuration to the previous name.
