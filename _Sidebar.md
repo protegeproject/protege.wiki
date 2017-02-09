@@ -6,4 +6,5 @@
  * [Import the projects](https://github.com/protegeproject/protege/wiki/Setup-in-Eclipse#setup-the-projects-in-eclipse)
  * [Run/Debug Protege](https://github.com/protegeproject/protege/wiki/Setup-in-Eclipse#run-protege-from-eclipse)
  * [Caveats](https://github.com/protegeproject/protege/wiki/Setup-in-Eclipse#caveats)
+* [Setup in Eclipse PDE](https://github.com/protegeproject/protege/wiki/Setup-in-Eclipse-PDE)
 * Develop a Plugin: TBD
