@@ -12,11 +12,11 @@ Specifically these components are necessary: Java IDE, Git client, Maven integra
 
 To obtain PDE, in the top menu, select "Help" > "Install New Software". 
 
-[[https://github.com/marvinki/verbalizer/blob/master/screenshots/installing-software.png]]
+[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/installing-software.png]]
 
 Search for PDE, select it and click "Next". In the next window "Install Details", click "Next". Accept the license agreement and select "Finish". You will need to restart Eclipse.
 
-[[https://github.com/marvinki/verbalizer/blob/master/screenshots/screen-pde.png]]
+[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/screen-pde.png]]
 
 * ANSI Escape in Console (for coloured Protege log messages in Eclipse console) [optional]
 
@@ -34,7 +34,7 @@ and select this to "work with". If necessary, uncheck the box "Group items by ca
 
 Click on the "open perspective" icon in the upper right.
 
-[[https://github.com/marvinki/verbalizer/blob/master/screenshots/perspective.png]]
+[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/perspective.png]]
 
 Select the "Git" perspective. Choose "clone a git repository" and enter as URI 
 
@@ -46,21 +46,21 @@ Click "Next", and "Next" again in the "Branch Selection" dialog. In the "Local D
 
 In the top menu of Eclipse, select File > Import > Maven > Existing Maven Projects, click "Next". 
 
-[[https://github.com/marvinki/verbalizer/blob/master/screenshots/import-maven.png]]
+[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/import-maven.png]]
 
 In the "Maven Projects" dialog, indicate as "Root Directory" the directory where Protégé was cloned in the previous step, then click "Finish".
 
-[[https://github.com/marvinki/verbalizer/blob/master/screenshots/maven-projects.png]]
+[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/maven-projects.png]]
 
 # Compile Protégé 
 
 Rightclick on protege-parent in the package explorer, select "Maven" > "Select Maven Profiles".
 
-[[https://github.com/marvinki/verbalizer/blob/master/screenshots/maven-profile-sel.png]]
+[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/maven-profile-sel.png]]
 
 Tick "ide" and click "Ok".
 
-[[https://github.com/marvinki/verbalizer/blob/master/screenshots/maven-profile.png]]
+[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/maven-profile.png]]
 
 Now right-click on protege-parent again, select "Run as" and choose "Maven install".
 
@@ -72,7 +72,7 @@ In the top menu, select
 
 (if you do not see "Plug-in Development" under File > Import then most likely Eclipse PDE is not installed)
 
-[[https://github.com/marvinki/verbalizer/blob/master/screenshots/select-plugin-import.png]]
+[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/select-plugin-import.png]]
 
 In the field "Import from > Directory", select the following directory in the location where Protégé was cloned:
 
@@ -85,7 +85,7 @@ Under "Import As" tick the first option
 
 Click "Next". 
 
-[[https://github.com/marvinki/verbalizer/blob/master/screenshots/plugin-import.png]]
+[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/plugin-import.png]]
 
 Then move all Plug-ins from the left to the right window except for those that start with
 
@@ -95,22 +95,22 @@ org.protege.
 
 Press "Finish".
 
-[[https://github.com/marvinki/verbalizer/blob/master/screenshots/thirdparty-selection.png]]
+[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/thirdparty-selection.png]]
 
 There might be errors (exclamation marks on the new projects in Eclipse) due to cyclic dependencies involving bundle slf4j.api, those can be changed to warnings in Preferences > Java > Compiler > Building > Build path problems > Circular dependencies)
 
-[[https://github.com/marvinki/verbalizer/blob/master/screenshots/circular.png]]
+[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/circular.png]]
 
 # Convert the main Protege projects to bundles
 
 For each of the projects protege-common, protege-editor-core, protege-editor-owl:
 * In the left panel, right click on the project: Configure > Convert to Plug-in Projects.
 
-[[https://github.com/marvinki/verbalizer/blob/master/screenshots/convert-pde.png]]
+[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/convert-pde.png]]
 
 Then click "Finish".
 
-[[https://github.com/marvinki/verbalizer/blob/master/screenshots/convert-pde-2.png]]
+[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/convert-pde-2.png]]
 
 # Restore Maven Dependencies 
 
@@ -141,7 +141,7 @@ In the top menu, select
 
 Now deselect all Target Platform bundles. Select all workspace bundles that were added in the previous steps. Set all their start levels to default, set the default start level to 1 and the default auto-start to true (upper right corner in the screenshot below). 
 
-[[https://github.com/marvinki/verbalizer/blob/master/screenshots/osgi-config.png]]
+[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/osgi-config.png]]
 
 In the arguments tab, remove all existing entries and supply as program arguments
 
@@ -151,11 +151,11 @@ and as VM arguments
 
     -Xms250M -Xmx1G -Dosgi.noShutdown=true -Dlogback.configurationFile=${workspace_loc:protege-desktop/src/main/logging/conf/logback.xml} -Declipse.ignoreApp=true
 
-[[https://github.com/marvinki/verbalizer/blob/master/screenshots/arguments.png]]
+[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/arguments.png]]
 
 Now start Protégé using Run.
 
-[[https://github.com/marvinki/verbalizer/blob/master/screenshots/protege-up.png]]
+[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/protege-up.png]]
 
 You can also provide a better name for the configuration, e.g., `Protege 5`. Once the configuration has been created and used, it is accessible from the Run menu as well as the Run and Debug history.
 
