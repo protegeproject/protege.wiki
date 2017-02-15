@@ -4,11 +4,11 @@ These following screenshots were taken with Eclipse Neon on Mac OS X (El Capitan
 
 # Prerequisites
 
-* Eclipse IDE for Java Developers 
+### 1. Eclipse IDE for Java Developers 
 
 Specifically these components are necessary: Java IDE, Git client, Maven integration for Eclipse
 
-* PDE (Plug-in Development Environment)
+### 2. PDE (Plug-in Development Environment)
 
 To obtain PDE, in the top menu, select "Help" > "Install New Software". 
 
@@ -18,17 +18,13 @@ Search for PDE, select it and click "Next". In the next window "Install Details"
 
 [[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/screen-pde.png]]
 
-* ANSI Escape in Console (for coloured Protege log messages in Eclipse console) [optional]
+### 3. ANSI Escape in Console [optional]
+
+This plugin can be used to display the coloured Protege log messages in Eclipse console, which are shown using ANSI encoding
 
 To install go to "Help" > "Eclipse Marketplace".
 
 Search for "ANSI Escape in Console". When found, click "Install".
-
-Alternatively, go to "Help" > "Install New Software". "Add" the URL 
-
-     http://www.mihai-nita.net/eclipse
-
-and select this to "work with". If necessary, uncheck the box "Group items by category" in the "Details" section. Now the "Ansi Console" can be selected and installed.
 
 # Clone Protégé in Eclipse
 
