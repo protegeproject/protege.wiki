@@ -169,4 +169,4 @@ If after changes you have **compilation errors** or **missing required dependenc
 ### Runtime problems
 If after changes **Protege does not start** when running the configuration or you see some **`ClassNotFoundException`** on the console for the classes that should be on the classpath, or some **Protege plugins are not working**, try the following:
 
-1. Copy the run configuration: Run > Run Configurations > right click on the Protege configuration created on the last step > Duplicate. Once the configuration has been copied, the previous configuration can be removed. You can also change the name of the new configuration to the previous name. It seems like the PDE configuration occasionally gets corrupted.
+1. Copy the run configuration: Run > Run Configurations > right click on the Protege configuration created on the last step > Duplicate. Now delete the old configuration. You can then change the name of the new configuration to the previous name. Run the new configuration. It seems like the PDE configuration occasionally gets corrupted.
