@@ -76,7 +76,8 @@ In the field "Import from > Directory", select the following directory in the lo
 
 Under "Plug-ins and Fragments to Import" tick the first option:
 * "Select from all plug-ins and fragments found at the specified location"
-Under "Import As" tick the first option
+
+Under "Import As" tick the first option:
 * "Binary projects" 
 
 Click "Next". 
