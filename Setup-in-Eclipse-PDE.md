@@ -165,7 +165,12 @@ You can also provide a better name for the configuration, e.g., `Protege 5`. Onc
 ### Runtime problems
 If after changes **Protege does not start** when running the configuration or you see some **`ClassNotFoundException`** on the console for the classes that should be on the classpath, or some **Protege plugins are not working**, try the following:
 
-1. Copy the run configuration: Run > Run Configurations > right click on the Protege configuration created on the last step > Duplicate. Now delete the old configuration. You can then change the name of the new configuration to the previous name. Run the new configuration. It seems like the PDE configuration occasionally gets corrupted.
+1. Duplicate the run configuration: Run > Run Configurations > right click on the Protege configuration created on the last step > Duplicate. 
+2. Delete the previous configuration: right click on the previous configuration > Delete.
+3. [optional] Select the new configuration and at the top of the window change the field "Name" to the previous value, e.g., `Protege 5`.
+4. With the new configuration selected, press Run at the bottom right corner.
+
+It seems like the PDE configuration occasionally gets corrupted and copying the configuration can fix the problems.
 
 ### Compilation errors
 If after changes you have **compilation errors** or **missing required dependencies**, try the following steps:
