@@ -156,17 +156,19 @@ Now start Protégé using Run.
 
 [[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/protege-up.png]]
 
+If there are no errors but Protege does not start, double check that the default start level is set to 1 and the default auto-start set to true (see above). If all is fine, try the fix described in [[Runtime problems|runtime-problems]].
+
 You can also provide a better name for the configuration, e.g., `Protege 5`. Once the configuration has been created and used, it is accessible from the Run menu as well as the Run and Debug history.
 
 # Troubleshooting
+
+### Runtime problems
+If after changes **Protege does not start** when running the configuration or you see some **`ClassNotFoundException`** on the console for the classes that should be on the classpath, or some **Protege plugins are not working**, try the following:
+
+1. Copy the run configuration: Run > Run Configurations > right click on the Protege configuration created on the last step > Duplicate. Now delete the old configuration. You can then change the name of the new configuration to the previous name. Run the new configuration. It seems like the PDE configuration occasionally gets corrupted.
 
 ### Compilation errors
 If after changes you have **compilation errors** or **missing required dependencies**, try the following steps:
 
 1. Refresh projects in the workspace: File > Refresh or F5
 2. Update maven configuration: Right click on a project > Maven > Update Project... > Add out-of-date > OK
-
-### Runtime problems
-If after changes **Protege does not start** when running the configuration or you see some **`ClassNotFoundException`** on the console for the classes that should be on the classpath, or some **Protege plugins are not working**, try the following:
-
-1. Copy the run configuration: Run > Run Configurations > right click on the Protege configuration created on the last step > Duplicate. Now delete the old configuration. You can then change the name of the new configuration to the previous name. Run the new configuration. It seems like the PDE configuration occasionally gets corrupted.
