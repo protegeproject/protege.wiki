@@ -158,12 +158,12 @@ You can also provide a better name for the configuration, e.g., `Protege 5`. Onc
 # Troubleshooting
 
 ### Compilation errors
-If after changes you have compile errors or missing required dependencies, try the following steps:
+If after changes you have **compilation errors** or **missing required dependencies**, try the following steps:
 
 1. Refresh projects in the workspace: File > Refresh or F5
 2. Update maven configuration: Right click on a project > Maven > Update Project... > Add out-of-date > OK
 
-### Runtime errors
-If after changes Protege does not start when running the configuration or you see some `ClassNotFoundException` on the console for the classes that should be on the classpath, or some Protege plugins are not working, try the following:
+### Runtime problems
+If after changes **Protege does not start** when running the configuration or you see some **`ClassNotFoundException`** on the console for the classes that should be on the classpath, or some **Protege plugins are not working**, try the following:
 
-1. Copy the run configuration: Run > Run Configurations > right click on the Protege configuration created on the last step > Duplicate. Once the configuration has been copied, the previous configuration can be removed. You can also change the name of the new configuration to the previous name.
+1. Copy the run configuration: Run > Run Configurations > right click on the Protege configuration created on the last step > Duplicate. Once the configuration has been copied, the previous configuration can be removed. You can also change the name of the new configuration to the previous name. It seems like the PDE configuration occasionally gets corrupted.
