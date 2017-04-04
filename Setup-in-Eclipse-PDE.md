@@ -144,7 +144,7 @@ Now deselect all Target Platform bundles. Select all workspace bundles that were
 
 In the arguments tab, remove all existing entries and supply as program arguments
 
-    -nosplash
+    -nosplash -consoleLog
 
 and as VM arguments
 
