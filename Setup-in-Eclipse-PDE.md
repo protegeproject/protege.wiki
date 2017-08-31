@@ -125,7 +125,7 @@ In the org.apache.commons.io package, select the "Referenced Libraries" folder a
 
 After this step there should be no errors in eclipse workspace (no red marks).
 
-# Avoid multiple inclusion of sl4f on classpath
+# Avoid multiple inclusion of SLF4J on classpath
 
 Go to the META-INF/MANIFEST.MF file in the bundle ch.qos.logback.classic and delete the line:
     Bundle-ClassPath: logback-classic.jar
