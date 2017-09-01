@@ -113,7 +113,7 @@ Then click "Finish".
 
 # Restore Maven Dependencies 
 
-Maven Dependencies on the classpath get deleted when the project is converted to the Plug-in Projects. To restore them,right click on protege-parent: Maven > Update Project... > OK
+Maven Dependencies on the classpath get deleted when the project is converted to the Plug-in Projects. To restore them, right click on protege-parent: Maven > Update Project... > OK
 
 # Remove Plug-in Dependencies [optional]
 
