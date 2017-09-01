@@ -98,7 +98,7 @@ There might be errors (exclamation marks on the new projects in Eclipse) due to 
 
 [[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/circular.png]]
 
-It is recommended to assign all imported binary project to a separate working set (select projects > right click > Assign Working Sets...) so that they can be hidden in the project explorer (if in "Top Level Elements" it is selected "Working Sets").
+It is recommended to assign all imported binary projects to a separate working set (select projects > right click > Assign Working Sets...) so that they can be hidden in the project explorer (if in "Top Level Elements" it is selected "Working Sets").
 
 # Convert the main Protege projects to bundles
 
