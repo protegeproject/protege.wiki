@@ -121,7 +121,7 @@ Now the classpath of each Protege project converted to Plug-in Projects will con
 
 # Fix a problem with org.apache.commons.io bundle version numbers
 
-In the org.apache.commons.io package, select the "Referenced Libraries" folder and click on commons-io.jar -> META-INF -> MANIFEST.MF. Select the part that starts with "Export-Package:" and copy it to the (other) META-INF/MANIFEST.MF file that is located at the root of the org.apache.commons.io package. (Apparently, when importing the bundle, the newly created manifest is generated with different version numbers than those that are included in the original manifest.)
+In the org.apache.commons.io package, select the "Referenced Libraries" folder and click on commons-io.jar -> META-INF -> MANIFEST.MF. Select the part that starts with "Export-Package:" and copy it to the (other) META-INF/MANIFEST.MF file that is located at the root of the org.apache.commons.io package (replace the whole content of the "Export-Package:" section). (Apparently, when importing the bundle, the newly created manifest is generated with different version numbers than those that are included in the original manifest.)
 
 After this step there should be no errors in eclipse workspace (no red marks).
 
