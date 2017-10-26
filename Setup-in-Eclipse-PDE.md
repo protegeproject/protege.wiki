@@ -138,7 +138,7 @@ In the top menu, select
 
      Run > Run Configurations... > OSGi Framework > (right click) > New
 
-Now deselect all Target Platform bundles. Select all workspace bundles that were added in the previous steps. Set all their start levels to default, set the default start level to 1 and the default auto-start to true (upper right corner in the screenshot below). 
+Now deselect all Target Platform bundles. Select all workspace bundles that were added in the previous steps. Set all their start levels to default, set the default start level to 1 and the default auto-start to true (upper right corner in the screenshot below). Remove the checkbox "Validate Bundles automatically prior to launching" at the bottom.
 
 [[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/osgi-config.png]]
 
