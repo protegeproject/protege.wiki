@@ -52,35 +52,47 @@ In the "Maven Projects" dialog, indicate as "Root Directory" the directory where
 
 # Convert the main Protege projects to bundles
 
-For each of the projects protege-common, protege-editor-core, protege-editor-owl:
-* In the left panel, right click on the project: Configure > Convert to Plug-in Projects.
+In the left panel, right click on the project protege-common: Configure > Convert to Plug-in Projects.
+
 (if you do not see "Convert to Plug-in Projects" under Configure then most likely Eclipse PDE is not installed)
 
-[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/convert-pde.png]]
+![convert-to-plugin-projects](https://user-images.githubusercontent.com/2140361/33344388-2823efa0-d489-11e7-9ecc-b1365d4a2593.png)
 
-Then click "Finish".
+Select the projects protege-common, protege-editor-core, protege-editor-owl and click "Finish".
 
-[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/convert-pde-2.png]]
+![convert-existing-projects](https://user-images.githubusercontent.com/2140361/33344396-2b407ffa-d489-11e7-93a1-5a12cf51da16.png)
 
 # Compile Protégé 
 
 Rightclick on protege-parent in the package explorer, select "Maven" > "Select Maven Profiles".
 
-[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/maven-profile-sel.png]]
+![select-maven-profiles](https://user-images.githubusercontent.com/2140361/33344400-2d9eaa60-d489-11e7-872a-81dc63530a9a.png)
 
 Tick "ide" and click "Ok".
 
-[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/maven-profile.png]]
+![maven-profile-selection](https://user-images.githubusercontent.com/2140361/33344406-339b23ee-d489-11e7-9007-74316907a1df.png)
 
 Now right-click on protege-parent again, select "Run as" and choose "Maven install".
 
 # Update Class Path
 
-Maven generates new MANIFEST.MF files in the META-INF folders of the projects which contain some settings for the projects class path. To apply these settings, one needs to update the class path of the projects in eclipse. Right click on protege-common: Plug-in Tools > Update Class path... > select all projects converted to plugins before > Finish.
+Maven generates new MANIFEST.MF files in the META-INF folders of the projects which contain some settings for the projects class path. To apply these settings, one needs to update the class path of the projects in eclipse. Right click on protege-common: Plug-in Tools > Update Class path...
+
+![update-classpath](https://user-images.githubusercontent.com/2140361/33344409-36946f4c-d489-11e7-86aa-efa5add99cbe.png)
+
+Select all projects converted to plugins before > Finish.
+
+![update-java-classpath](https://user-images.githubusercontent.com/2140361/33344415-3b2e7ab6-d489-11e7-9029-c0a7ccaa491d.png)
 
 # Restore Maven Dependencies 
 
-After updating the Plug-in class path, maven dependencies are removed from the classpath. To restore them, right click on protege-parent: Maven > Update Project... > OK
+After updating the Plug-in class path, maven dependencies are removed from the classpath. To restore them, right click on protege-parent: Maven > Update Project...
+
+![maven-update-project](https://user-images.githubusercontent.com/2140361/33344469-650cc3ba-d489-11e7-9ec5-eaac6c131295.png)
+
+Ensure that all protege-* projects are selected and press OK.
+
+![update-maven-project](https://user-images.githubusercontent.com/2140361/33344472-66fb0b14-d489-11e7-8084-778d92d54481.png)
 
 # Remove Plug-in Dependencies [optional]
 
@@ -118,7 +130,15 @@ Press "Finish".
 
 [[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/thirdparty-selection.png]]
 
-There might be errors (exclamation marks on the new projects in Eclipse) due to cyclic dependencies involving bundle slf4j.api, those can be changed to warnings in Preferences > Java > Compiler > Building > Build path problems > Circular dependencies)
+# Ignore cyclic dependencies in bundles
+
+Some imported binary bundles have cyclic dependencies, which result in eclipse error messages such as:
+
+     A cycle was detected in the build path of project 'slf4j.api'. The cycle consists of projects {ch.qos.logback.classic, slf4j.api, jul.to.slf4j, log4j.over.slf4j, org.eclipse.jgit, org.semanticweb.owl.owlapi}
+
+However, these cycles do not pose any problems since we are not going to compile these projects (they are already binary).
+
+One can change these messages to warnings in Preferences > Java > Compiler > Building > Build path problems > Circular dependencies.
 
 [[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/circular.png]]
 
@@ -143,9 +163,17 @@ In the top menu, select
 
      Run > Run Configurations... > OSGi Framework > (right click) > New
 
-Now deselect all Target Platform bundles. Select all workspace bundles that were added in the previous steps. Set all their start levels to default, set the default start level to 1 and the default auto-start to true (upper right corner in the screenshot below). Remove the checkbox "Validate Bundles automatically prior to launching" at the bottom.
+Provide a name for the configuration, such as `Protege`. 
 
-[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/osgi-config.png]]
+Set the default start level to 1 and the default auto-start to true (upper right corner in the screenshot below).
+
+In the bundles list: 
+* deselect all Target Platform bundles,
+* select all workspace bundles that were added in the previous steps,
+* set all their start levels to default (0),
+* uncheck "Validate Bundles automatically prior to launching" at the bottom.
+
+![run-configurations-bundles](https://user-images.githubusercontent.com/2140361/33346181-2349d1d8-d48f-11e7-922c-43cea3470cd1.png)
 
 In the arguments tab, remove all existing entries and supply as program arguments
 
@@ -155,7 +183,7 @@ and as VM arguments
 
     -Xms250M -Xmx1G -Dosgi.noShutdown=true -Dlogback.configurationFile=${workspace_loc:protege-desktop/src/main/logging/conf/logback.xml} -Declipse.ignoreApp=true
 
-[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/arguments.png]]
+![run-configuragions-arguments](https://user-images.githubusercontent.com/2140361/33344489-72a47ff4-d489-11e7-8db1-3d3734b5d23e.png)
 
 Now start Protégé using Run.
 
@@ -163,7 +191,7 @@ Now start Protégé using Run.
 
 If there are no errors but Protege does not start, double check that the default start level is set to 1 and the default auto-start set to true (see above). If all settings are fine, try the fix described in [Runtime problems](#runtime-problems).
 
-You can also provide a better name for the configuration, e.g., `Protege 5`. Once the configuration has been created and used, it is accessible from the Run menu as well as the Run and Debug history.
+Once the configuration has been created and used, it is accessible from the Run menu as well as the Run and Debug history.
 
 # Troubleshooting
 
