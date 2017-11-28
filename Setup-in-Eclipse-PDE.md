@@ -72,6 +72,8 @@ Tick "ide" and click "Ok".
 
 ![maven-profile-selection](https://user-images.githubusercontent.com/2140361/33344406-339b23ee-d489-11e7-9007-74316907a1df.png)
 
+This flag tells maven to prepare files and configurations so that the projects can be used in eclipse.
+
 Now right-click on protege-parent again, select "Run as" and choose "Maven install".
 
 # Update Class Path
@@ -196,7 +198,34 @@ Once the configuration has been created and used, it is accessible from the Run 
 # Troubleshooting
 
 ### Runtime problems
-If after changes **Protege does not start** when running the configuration or you see some **`ClassNotFoundException`** on the console for the classes that should be on the classpath, or some **Protege plugins are not working**, try the following:
+
+If when starting the Protégé configuration you see in the console errors like this:
+
+    !MESSAGE FrameworkEvent ERROR
+    !STACK 0
+    org.osgi.framework.BundleException: Exception in org.eclipse.core.internal.registry.osgi.Activator.start() of bundle org.eclipse.equinox.registry.
+    	at org.eclipse.osgi.internal.framework.BundleContextImpl.startActivator(BundleContextImpl.java:800)
+    	at org.eclipse.osgi.internal.framework.BundleContextImpl.start(BundleContextImpl.java:729)
+    	at org.eclipse.osgi.internal.framework.EquinoxBundle.startWorker0(EquinoxBundle.java:933)
+    	at org.eclipse.osgi.internal.framework.EquinoxBundle$EquinoxModule.startWorker(EquinoxBundle.java:309)
+    	...
+    Caused by: java.lang.NullPointerException
+    	at org.eclipse.core.internal.runtime.ResourceTranslator.getResourceBundle(ResourceTranslator.java:69)
+    	at org.eclipse.core.internal.runtime.ResourceTranslator.getResourceBundle(ResourceTranslator.java:61)
+    	at org.eclipse.core.internal.registry.osgi.EclipseBundleListener.addBundle(EclipseBundleListener.java:177)
+    	...
+    Root exception:
+    java.lang.NullPointerException
+    	at org.eclipse.core.internal.runtime.ResourceTranslator.getResourceBundle(ResourceTranslator.java:69)
+    	at org.eclipse.core.internal.runtime.ResourceTranslator.getResourceBundle(ResourceTranslator.java:61)
+    	at org.eclipse.core.internal.registry.osgi.EclipseBundleListener.addBundle(EclipseBundleListener.java:177)
+    	...
+    	at org.eclipse.equinox.launcher.Main.run(Main.java:1499)
+    	at org.eclipse.equinox.launcher.Main.main(Main.java:1472)
+
+It probably means that some bundles did not start. Check that in the run configuration all bundles have the default (0) start level.
+
+If (especially after changes) when running the configuration you see some **`ClassNotFoundException`** on the console, but there are no error messages in the workspace, try the following:
 
 1. Duplicate the run configuration: Run > Run Configurations > right click on the Protege configuration created on the last step > Duplicate. 
 2. Delete the previous configuration: right click on the previous configuration > Delete.
@@ -206,7 +235,7 @@ If after changes **Protege does not start** when running the configuration or yo
 It seems like the PDE configuration occasionally gets corrupted and copying the configuration can fix the problems.
 
 ### Compilation errors
-If after changes you have **compilation errors** or **missing required dependencies**, try the following steps:
+If (especially after changes) you have **compilation errors** or **missing required dependencies**, try the following steps:
 
 1. Refresh projects in the workspace: File > Refresh or F5
 2. Update maven configuration: Right click on a project > Maven > Update Project... > Add out-of-date > OK
