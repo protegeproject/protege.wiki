@@ -20,6 +20,8 @@ Search for PDE, select it and click "Next". In the next window "Install Details"
 
 ### 3. ANSI Escape in Console [optional]
 
+*(this does not seem to work in eclipse oxygen, it produces the empty output in the console)*
+
 This plugin can be used to display the coloured Protege log messages in Eclipse console, which are shown using ANSI encoding
 
 To install go to "Help" > "Eclipse Marketplace".
