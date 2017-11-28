@@ -48,6 +48,18 @@ In the "Maven Projects" dialog, indicate as "Root Directory" the directory where
 
 [[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/maven-projects.png]]
 
+# Convert the main Protege projects to bundles
+
+For each of the projects protege-common, protege-editor-core, protege-editor-owl:
+* In the left panel, right click on the project: Configure > Convert to Plug-in Projects.
+(if you do not see "Convert to Plug-in Projects" under Configure then most likely Eclipse PDE is not installed)
+
+[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/convert-pde.png]]
+
+Then click "Finish".
+
+[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/convert-pde-2.png]]
+
 # Compile Protégé 
 
 Rightclick on protege-parent in the package explorer, select "Maven" > "Select Maven Profiles".
@@ -60,13 +72,23 @@ Tick "ide" and click "Ok".
 
 Now right-click on protege-parent again, select "Run as" and choose "Maven install".
 
+# Update Class Path
+
+Maven generates new MANIFEST.MF files in the META-INF folders of the projects which contain some settings for the projects class path. To apply these settings, one needs to update the class path of the projects in eclipse. Right click on protege-common: Plug-in Tools > Update Class path... > select all projects converted to plugins before > Finish.
+
+# Restore Maven Dependencies 
+
+After updating the Plug-in class path, maven dependencies are removed from the classpath. To restore them, right click on protege-parent: Maven > Update Project... > OK
+
+# Remove Plug-in Dependencies [optional]
+
+Now the classpath of each Protege project converted to Plug-in Projects will contain both `Plug-in Dependencies` and `Maven Dependencies`. However, all `Plug-in Dependencies` should be already provided in `Maven Dependencies`. To avoid unnecessary duplicates on the classpath, we can remove `Plug-in Dependencies` completely: right click on the project > Properties > Java Build Path > select `Plug-in Dependencies` > click Remove
+
 # Import other Protégé bundles to Eclipse workspace
 
 In the top menu, select
 
     File > Import > Plug-in Development > Plug-ins and Fragments
-
-(if you do not see "Plug-in Development" under File > Import then most likely Eclipse PDE is not installed)
 
 [[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/select-plugin-import.png]]
 
@@ -99,25 +121,6 @@ There might be errors (exclamation marks on the new projects in Eclipse) due to 
 [[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/circular.png]]
 
 It is recommended to assign all imported binary projects to a separate working set (select projects > right click > Assign Working Sets...) so that they can be hidden in the project explorer (if in "Top Level Elements" it is selected "Working Sets").
-
-# Convert the main Protege projects to bundles
-
-For each of the projects protege-common, protege-editor-core, protege-editor-owl:
-* In the left panel, right click on the project: Configure > Convert to Plug-in Projects.
-
-[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/convert-pde.png]]
-
-Then click "Finish".
-
-[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/convert-pde-2.png]]
-
-# Restore Maven Dependencies 
-
-Maven Dependencies on the classpath get deleted when the project is converted to the Plug-in Projects. To restore them, right click on protege-parent: Maven > Update Project... > OK
-
-# Remove Plug-in Dependencies [optional]
-
-Now the classpath of each Protege project converted to Plug-in Projects will contain both `Plug-in Dependencies` and `Maven Dependencies`. However, all `Plug-in Dependencies` should be already provided in `Maven Dependencies`. To avoid unnecessary duplicates on the classpath, we can remove `Plug-in Dependencies` completely: right click on the project > Properties > Java Build Path > select `Plug-in Dependencies` > click Remove
 
 # Fix a problem with org.apache.commons.io bundle version numbers
 
