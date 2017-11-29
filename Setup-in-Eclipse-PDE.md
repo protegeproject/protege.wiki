@@ -1,6 +1,6 @@
 This page describes how to setup Protege in Eclipse using the Plug-in Development Environment (PDE). This method is slightly more complicated than the [[setup without PDE|Setup-in-Eclipse]], however, it has an advantage that one does not generally need to run maven once the project has been imported. In particular, incremental compilation and hot code replace in the debugger should work like for ordinary java projects in Eclipse. This setup is particularly useful for those who develop and debug the main Protege components, but can also be used for developing Protege plugins. 
 
-These following screenshots were taken with Eclipse Neon on Mac OS X (El Capitan). These instructions were also tested on Linux Mint Cinnamon and Windows 10.
+These following screenshots were taken with Eclipse Neon on Mac OS X (El Capitan). These instructions were also tested on Linux Mint Cinnamon, Linux Ubuntu 16.10, and Windows 10.
 
 # Prerequisites
 
@@ -20,7 +20,9 @@ Search for PDE, select it and click "Next". In the next window "Install Details"
 
 ### 3. ANSI Escape in Console [optional]
 
-*(this does not seem to work in eclipse oxygen under MacOS: it produces the empty output in the console)*
+*([does not seem to work in MacOS High Sierra](https://bugs.eclipse.org/bugs/show_bug.cgi?id=525383))*
+
+
 
 This plugin can be used to display the coloured Protege log messages in Eclipse console, which are shown using ANSI encoding
 
@@ -38,7 +40,7 @@ Select the "Git" perspective. Choose "clone a git repository" and enter as URI
 
     https://github.com/protegeproject/protege.git
 
-Click "Next", and "Next" again in the "Branch Selection" dialog. In the "Local Destination" dialog, select a suitable destination directory and select "Finish". Finally, switch back to the "Java" perspective (the icon with the "J" on the top right). 
+Click "Next". In the "Branch Selection" dialog select only `master` and click Next. In the "Local Destination" dialog, select a suitable destination directory and select "Finish". Finally, switch back to the "Java" perspective (the icon with the "J" on the top right). 
 
 # Import the Protégé Projects to Eclipse workspace
 
@@ -98,7 +100,11 @@ Ensure that all protege-* projects are selected and press OK.
 
 # Remove Plug-in Dependencies [optional]
 
-Now the classpath of each Protege project converted to Plug-in Projects will contain both `Plug-in Dependencies` and `Maven Dependencies`. However, all `Plug-in Dependencies` should be already provided in `Maven Dependencies`. To avoid unnecessary duplicates on the classpath, we can remove `Plug-in Dependencies` completely: right click on the project > Properties > Java Build Path > select `Plug-in Dependencies` > click Remove
+Now the classpath of each Protege project converted to Plug-in Projects will contain both `Plug-in Dependencies` and `Maven Dependencies`. However, all `Plug-in Dependencies` should be already provided in `Maven Dependencies`. To avoid unnecessary duplicates on the classpath, we can remove `Plug-in Dependencies` completely: 
+
+Open each protege project in the Package Explorer, right click on `Plug-in Dependencies` > Build Path > Remove from Build Path. 
+
+Alternatively, right click on each protege project > Properties > Java Build Path > select `Plug-in Dependencies` > click Remove
 
 # Import other Protégé bundles to Eclipse workspace
 
@@ -148,7 +154,7 @@ It is recommended to assign all imported binary projects to a separate working s
 
 # Fix a problem with org.apache.commons.io bundle version numbers
 
-In the org.apache.commons.io package, select the "Referenced Libraries" folder and click on commons-io.jar -> META-INF -> MANIFEST.MF. Select the part that starts with "Export-Package:" and copy it to the (other) META-INF/MANIFEST.MF file that is located at the root of the org.apache.commons.io package (replace the whole content of the "Export-Package:" section). (Apparently, when importing the bundle, the newly created manifest is generated with different version numbers than those that are included in the original manifest.)
+In the org.apache.commons.io package, select the "Referenced Libraries" folder and click on commons-io.jar -> META-INF -> MANIFEST.MF. Select the part that starts with "Export-Package:" and copy it to the (other) META-INF/MANIFEST.MF file that is located at the root of the org.apache.commons.io package (replace the whole content of the "Export-Package:" section, be careful not to introduce spaces or line breaks!). (Apparently, when importing the bundle, the newly created manifest is generated with different version numbers than those that are included in the original manifest.)
 
 After this step there should be no errors in eclipse workspace (no red marks).
 
@@ -172,8 +178,8 @@ Set the default start level to 1 and the default auto-start to true (upper right
 ![configuration-default-start](https://user-images.githubusercontent.com/2140361/33366909-01700650-d4ed-11e7-9600-2b6c1d8fc57d.png)
 
 In the bundles list: 
+* select all workspace bundles (that were added in the previous steps),
 * deselect all Target Platform bundles,
-* select all workspace bundles that were added in the previous steps,
 * set all their start levels to default (0),
 * uncheck "Validate Bundles automatically prior to launching" at the bottom.
 
@@ -189,7 +195,7 @@ and as VM arguments
 
 ![run-configurations-arguments](https://user-images.githubusercontent.com/2140361/33366912-04b657d8-d4ed-11e7-9c89-404102e90809.png)
 
-Be careful not to introduce unnecessary spaces or line breaks (just copy and paste from the above).
+Be careful not to introduce unnecessary spaces or line breaks! Just copy and paste from the above fields.
 
 Now start Protégé using Run.
 
@@ -198,6 +204,16 @@ Now start Protégé using Run.
 If there are no errors but Protege does not start, double check that the default start level is set to 1 and the default auto-start set to true (see above). If all settings are fine, try the fix described in [Runtime problems](#runtime-problems).
 
 Once the configuration has been created and used, it is accessible from the Run menu as well as the Run and Debug history.
+
+# Protege Plugins
+
+If Protégé runs from the PDE configuration created above, one cannot install plugins from the Protégé interface. All plugins have to be installed as bundles in the eclipse workspace. The easiest way to do so is to first start Protégé from the location it was cloned:
+
+    protege/protege-desktop/target/protege-${version}-platform-independent/Protege-${version}/ 
+
+Then install the plugins from the Protégé interface interface as usual. The plugins will be then downloaded in the `bundles` sub-directory. After that, the plugins need to be imported in eclipse as binary project [as described above](#import-other-protégé-bundles-to-eclipse-workspace). After that, the plugins should work from Protégé started from the PDE configuration.
+
+Also note that the plugins and bundles installed as eclipse binary project will not listed be in the Protégé log as they are loaded through a different mechanism than when Protégé is started from the command line. 
 
 # Troubleshooting
 
