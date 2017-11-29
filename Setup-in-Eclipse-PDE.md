@@ -211,7 +211,7 @@ If Protégé runs from the PDE configuration created above, one cannot install p
 
     protege/protege-desktop/target/protege-${version}-platform-independent/Protege-${version}/ 
 
-Then install the plugins from the Protégé interface interface as usual. The plugins will be then downloaded in the `bundles` sub-directory. After that, the plugins need to be imported in eclipse as binary project [as described above](#import-other-protégé-bundles-to-eclipse-workspace). After that, the plugins should work from Protégé started from the PDE configuration.
+Then install the plugins from the Protégé interface as usual. The plugins will be then downloaded in the `bundles` sub-directory. After that, the plugins need to be imported in eclipse as binary project [as described above](#import-other-protégé-bundles-to-eclipse-workspace). After that, the plugins should work from Protégé started from the PDE configuration.
 
 Also note that the plugins and bundles installed as eclipse binary project will not listed be in the Protégé log as they are loaded through a different mechanism than when Protégé is started from the command line. 
 
