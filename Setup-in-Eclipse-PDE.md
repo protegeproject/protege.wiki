@@ -167,7 +167,9 @@ In the top menu, select
 
 Provide a name for the configuration, such as `Protege`. 
 
-Set the default start level to 1 and the default auto-start to true (upper right corner in the screenshot below).
+Set the default start level to 1 and the default auto-start to true (upper right corner).
+
+![configuration-default-start](https://user-images.githubusercontent.com/2140361/33366909-01700650-d4ed-11e7-9600-2b6c1d8fc57d.png)
 
 In the bundles list: 
 * deselect all Target Platform bundles,
@@ -175,7 +177,7 @@ In the bundles list:
 * set all their start levels to default (0),
 * uncheck "Validate Bundles automatically prior to launching" at the bottom.
 
-![run-configurations-bundles](https://user-images.githubusercontent.com/2140361/33346181-2349d1d8-d48f-11e7-922c-43cea3470cd1.png)
+![run-configurations-bundles](https://user-images.githubusercontent.com/2140361/33366910-036604aa-d4ed-11e7-9291-7ba665aae49d.png)
 
 In the arguments tab, remove all existing entries and supply as program arguments
 
@@ -185,7 +187,9 @@ and as VM arguments
 
     -Xms250M -Xmx1G -Dosgi.noShutdown=true -Dlogback.configurationFile=${workspace_loc:protege-desktop/src/main/logging/conf/logback.xml} -Declipse.ignoreApp=true
 
-![run-configuragions-arguments](https://user-images.githubusercontent.com/2140361/33344489-72a47ff4-d489-11e7-8db1-3d3734b5d23e.png)
+![run-configurations-arguments](https://user-images.githubusercontent.com/2140361/33366912-04b657d8-d4ed-11e7-9c89-404102e90809.png)
+
+Be careful not to introduce unnecessary spaces or line breaks (just copy and paste from the above).
 
 Now start Protégé using Run.
 
@@ -199,7 +203,7 @@ Once the configuration has been created and used, it is accessible from the Run 
 
 ### Runtime problems
 
-If when starting the Protégé configuration you see in the console errors like this:
+If after running the Protégé configuration you see in the console errors like this:
 
     !MESSAGE FrameworkEvent ERROR
     !STACK 0
@@ -229,7 +233,7 @@ If (especially after changes) when running the configuration you see some **`Cla
 
 1. Duplicate the run configuration: Run > Run Configurations > right click on the Protege configuration created on the last step > Duplicate. 
 2. Delete the previous configuration: right click on the previous configuration > Delete.
-3. [optional] Select the new configuration and at the top of the window change the field "Name" to the previous value, e.g., `Protege 5`.
+3. [optional] Select the new configuration and at the top of the window change the field "Name" to the previous value, e.g., `Protege`.
 4. With the new configuration selected, press Run at the bottom right corner.
 
 It seems like the PDE configuration occasionally gets corrupted and copying the configuration can fix the problems.
