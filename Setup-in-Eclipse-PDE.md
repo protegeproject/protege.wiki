@@ -1,6 +1,6 @@
 This page describes how to setup Protege in Eclipse using the Plug-in Development Environment (PDE). This method is slightly more complicated than the [[setup without PDE|Setup-in-Eclipse]], however, it has an advantage that one does not generally need to run maven once the project has been imported. In particular, incremental compilation and hot code replace in the debugger should work like for ordinary java projects in Eclipse. This setup is particularly useful for those who develop and debug the main Protege components, but can also be used for developing Protege plugins. 
 
-These following screenshots were taken with Eclipse Neon on Mac OS X (El Capitan). These instructions were also tested on Linux Mint Cinnamon, Linux Ubuntu 16.10, and Windows 10.
+These following screenshots were taken with Eclipse Oxygen on MacOS High Sierra (10.13.1). These instructions were also tested on Linux Mint Cinnamon, Linux Ubuntu 16.10, and Windows 10.
 
 # Prerequisites
 
@@ -21,8 +21,6 @@ Search for PDE, select it and click "Next". In the next window "Install Details"
 ### 3. ANSI Escape in Console [optional]
 
 *([does not seem to work in MacOS High Sierra](https://bugs.eclipse.org/bugs/show_bug.cgi?id=525383))*
-
-
 
 This plugin can be used to display the coloured Protege log messages in Eclipse console, which are shown using ANSI encoding
 
@@ -84,9 +82,9 @@ Maven generates new MANIFEST.MF files in the META-INF folders of the projects wh
 
 ![update-classpath](https://user-images.githubusercontent.com/2140361/33344409-36946f4c-d489-11e7-86aa-efa5add99cbe.png)
 
-Select all projects converted to plugins before > Finish.
+Select all projects (that were converted to plugins before) > Finish.
 
-![update-java-classpath](https://user-images.githubusercontent.com/2140361/33344415-3b2e7ab6-d489-11e7-9029-c0a7ccaa491d.png)
+![update-java-class-path](https://user-images.githubusercontent.com/2140361/33371596-91ae425a-d4fb-11e7-8fe8-234d23f5d081.png)
 
 # Restore Maven Dependencies 
 
