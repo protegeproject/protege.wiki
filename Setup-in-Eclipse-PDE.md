@@ -34,7 +34,8 @@ Click on the "open perspective" icon in the upper right.
 
 [[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/perspective.png]]
 
-Select the "Git" perspective. Choose "clone a git repository" and enter as URI 
+Select the "Git" perspective. Choose "clone a git repository" (button ![clone-repository-button](https://user-images.githubusercontent.com/2140361/33477766-31cf6ce6-d687-11e7-95fd-a6c426cdfdab.png))
+ and enter as URI 
 
     https://github.com/protegeproject/protege.git
 
@@ -50,7 +51,7 @@ In the "Maven Projects" dialog, indicate as "Root Directory" the directory where
 
 [[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/maven-projects.png]]
 
-# Convert the main Protege projects to bundles
+# Convert Protege projects to Plug-ins
 
 In the left panel, right click on the project protege-common: Configure > Convert to Plug-in Projects.
 
@@ -66,7 +67,7 @@ Select the projects protege-common, protege-editor-core, protege-editor-owl and 
 
 Rightclick on protege-parent in the package explorer, select "Maven" > "Select Maven Profiles".
 
-![select-maven-profiles](https://user-images.githubusercontent.com/2140361/33344400-2d9eaa60-d489-11e7-872a-81dc63530a9a.png)
+![select-maven-profiles](https://user-images.githubusercontent.com/2140361/33478169-abf3e74e-d688-11e7-9eba-5547192bb8a7.png)
 
 Tick "ide" and click "Ok".
 
@@ -104,64 +105,55 @@ Open each protege project in the Package Explorer, right click on `Plug-in Depen
 
 Alternatively, right click on each protege project > Properties > Java Build Path > select `Plug-in Dependencies` > click Remove
 
-# Import other Protégé bundles to Eclipse workspace
+# Setup Target Platform
 
-In the top menu, select
+Protégé cannot run yet: you can see some compile errors about some missing import and export packages. 
 
-    File > Import > Plug-in Development > Plug-ins and Fragments
+![plugin-problems](https://user-images.githubusercontent.com/2140361/33478840-fe3fe42e-d68a-11e7-8573-d1c7654057fd.png)
 
-[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/select-plugin-import.png]]
+These packages are exported by bundles that are required for Protégé to run. We need to install these bundles to Eclipse. For this, we create a new PDE "Target Platform" definition, which is the environment in which Protégé should run. Go to:
 
-In the field "Import from > Directory", select the following directory in the location where Protégé was cloned:
+    Preferences > Plug-in Development > Target Platform > Add...
+
+![screen shot 2017-12-01 at 11 32 37](https://user-images.githubusercontent.com/2140361/33478970-7a1ee34c-d68b-11e7-8e85-1de917e80ac9.png)
+
+Select the default target definition > Next
+
+![default-target-definition](https://user-images.githubusercontent.com/2140361/33479018-b05b37f8-d68b-11e7-9d38-eff812d886eb.png)
+
+This will add all bundles from the eclipse installation, but we will not need all of them.
+
+Provide a name, e.g., `Protege` and press Add... to add more bundles.
+
+![new-target-definition](https://user-images.githubusercontent.com/2140361/33479122-355a85c6-d68c-11e7-8789-7e34af5b7057.png)
+
+Choose Directory > Next
+
+![target-definition-add-content](https://user-images.githubusercontent.com/2140361/33479196-847af1d6-d68c-11e7-9eb7-8b3fbb18b4dc.png)
+
+In the field "Location:", put the following directory in the location where Protégé was cloned:
 
     protege/protege-desktop/target/protege-${version}-platform-independent/Protege-${version}/bundles
 
-Under "Plug-ins and Fragments to Import" tick the first option:
-* "Select from all plug-ins and fragments found at the specified location"
+![add-content-add-directory](https://user-images.githubusercontent.com/2140361/33479302-e09d060c-d68c-11e7-9f3d-2eded1c46fba.png)
 
-Under "Import As" tick the first option:
-* "Binary projects" 
+Press Next. You will see a list of Plug-ins from this directory. If it is empty, the directory is probably wrong. Press Finish.
 
-Click "Next". 
+Next we select the bundles that we need. Switch to the "Content" tab of the "New Target Definition" window. In the bottom-right corner select "Group by: Location". Deselect all bundles from "${eclipse_home}". The bundles from the Protégé directory should remain selected.
 
-[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/plugin-import.png]]
+![target-definition-content](https://user-images.githubusercontent.com/2140361/33479790-afa90a4e-d68e-11e7-8744-c98e0a0f3926.png)
 
-Then move all Plug-ins from the left to the right window except for those that start with
+Now, scroll down and manually select the bundle `org.eclipse.osgi`. That is the only additional bundle that we need for running OSGI applications from eclipse. Be careful if using the filter text field as the bundles that do not much the filter will be unchecked.
 
-org.protege.
+![new-target-definition-eclipse-bundle](https://user-images.githubusercontent.com/2140361/33480006-97c891f0-d68f-11e7-8ab9-d93c356d7621.png)
 
-(those will be used from the Eclipse workspace and Eclipse installation)
+Press Finish. Select the newly created Protege target platform to be active and press "Apply and Close"
 
-Press "Finish".
+![protege-target-platform](https://user-images.githubusercontent.com/2140361/33480092-f74d1a10-d68f-11e7-9f67-a149d172f3b3.png)
 
-[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/thirdparty-selection.png]]
+Next, in the top menu select Project > Clean... > Clean all projects
 
-# Ignore cyclic dependencies in bundles
-
-Some imported binary bundles have cyclic dependencies, which result in eclipse error messages such as:
-
-     A cycle was detected in the build path of project 'slf4j.api'. The cycle consists of projects {ch.qos.logback.classic, slf4j.api, jul.to.slf4j, log4j.over.slf4j, org.eclipse.jgit, org.semanticweb.owl.owlapi}
-
-However, these cycles do not pose any problems since we are not going to compile these projects (they are already binary).
-
-One can change these messages to warnings in Preferences > Java > Compiler > Building > Build path problems > Circular dependencies.
-
-[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/circular.png]]
-
-It is recommended to assign all imported binary projects to a separate working set (select projects > right click > Assign Working Sets...) so that they can be hidden in the project explorer (if in "Top Level Elements" it is selected "Working Sets").
-
-# Fix a problem with org.apache.commons.io bundle version numbers
-
-In the org.apache.commons.io package, select the "Referenced Libraries" folder and click on commons-io.jar -> META-INF -> MANIFEST.MF. Select the part that starts with "Export-Package:" and copy it to the (other) META-INF/MANIFEST.MF file that is located at the root of the org.apache.commons.io package (replace the whole content of the "Export-Package:" section, be careful not to introduce spaces or line breaks!). (Apparently, when importing the bundle, the newly created manifest is generated with different version numbers than those that are included in the original manifest.)
-
-After this step there should be no errors in eclipse workspace (no red marks).
-
-# Avoid multiple inclusion of SLF4J on classpath
-
-Go to the META-INF/MANIFEST.MF file in the bundle ch.qos.logback.classic and delete the line:
-    Bundle-ClassPath: logback-classic.jar
-
-If this is not done later there can be warning messages on the console: `SLF4J: Class path contains multiple SLF4J bindings.` It appears that Eclipse finds logback-classic.jar two times: once on the classpath Plug-in Dependencies and second time in the MANIFEST.MF file.
+All compile errors should now disappear (no red marks on the projects).
 
 # Create Protégé run/debug configuration
 
@@ -171,17 +163,13 @@ In the top menu, select
 
 Provide a name for the configuration, such as `Protege`. 
 
-Set the default start level to 1 and the default auto-start to true (upper right corner).
+Set the default start level is 1 and the default auto-start is true (upper right corner).
 
 ![configuration-default-start](https://user-images.githubusercontent.com/2140361/33366909-01700650-d4ed-11e7-9600-2b6c1d8fc57d.png)
 
-In the bundles list: 
-* select all workspace bundles (that were added in the previous steps),
-* deselect all Target Platform bundles,
-* set all their start levels to default (0),
-* uncheck "Validate Bundles automatically prior to launching" at the bottom.
+In the bundles ensure that the start level of all bundles except for `org.eclipse.osgi` is set to default (0)
 
-![run-configurations-bundles](https://user-images.githubusercontent.com/2140361/33366910-036604aa-d4ed-11e7-9291-7ba665aae49d.png)
+![run-configuration-bundles](https://user-images.githubusercontent.com/2140361/33480908-8ef8ea40-d692-11e7-9eca-d177d55c3002.png)
 
 In the arguments tab, remove all existing entries and supply as program arguments
 
@@ -193,9 +181,9 @@ and as VM arguments
 
 ![run-configurations-arguments](https://user-images.githubusercontent.com/2140361/33366912-04b657d8-d4ed-11e7-9c89-404102e90809.png)
 
-Be careful not to introduce unnecessary spaces or line breaks! Just copy and paste from the above fields.
+Be careful not to introduce new spaces or line breaks! Just copy and paste the values from the above text.
 
-Now start Protégé using Run.
+Now start Protégé by pressing "Run".
 
 [[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/protege-up.png]]
 
@@ -205,13 +193,15 @@ Once the configuration has been created and used, it is accessible from the Run 
 
 # Protege Plugins
 
-If Protégé runs from the PDE configuration created above, one cannot install plugins from the Protégé interface. All plugins have to be installed as bundles in the eclipse workspace. The easiest way to do so is to first start Protégé from the location it was cloned:
+If Protégé runs from the PDE configuration created above, one cannot install plugins from the Protégé interface. All plugins have to be added to the target platform. The easiest way to do so is to first start Protégé from the location it was cloned:
 
     protege/protege-desktop/target/protege-${version}-platform-independent/Protege-${version}/ 
 
-Then install the plugins from the Protégé interface as usual. The plugins will be then downloaded in the `bundles` sub-directory. After that, the plugins need to be imported in eclipse as binary project [as described above](#import-other-protégé-bundles-to-eclipse-workspace). After that, the plugins should work from Protégé started from the PDE configuration.
+Then install the plugins from the Protégé interface as usual. The plugins will be then downloaded in the `plugins` sub-directory. After that, edit the configuration for the Protégé target platform:
 
-Also note that the plugins and bundles installed as eclipse binary project will not listed be in the Protégé log as they are loaded through a different mechanism than when Protégé is started from the command line. 
+    Preferences > Target Platform > Protege > Edit...
+
+and add the location of the `plugins` directory where the plugins were installed. Make sure to select them in the Content tab and in the Protégé run configuration. After that, the plugins should work from Protégé.
 
 # Troubleshooting
 
