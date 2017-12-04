@@ -77,7 +77,7 @@ This flag tells maven to prepare files and configurations so that the projects c
 
 Now right-click on protege-parent again, select "Run as" and choose "Maven install".
 
-# Update Class Path
+# Update the Class Path
 
 Maven generates new MANIFEST.MF files in the META-INF folders of the projects which contain some settings for the projects class path. To apply these settings, one needs to update the class path of the projects in eclipse. Right click on protege-common: Plug-in Tools > Update Class path...
 
@@ -105,17 +105,17 @@ Open each protege project in the Package Explorer, right click on `Plug-in Depen
 
 Alternatively, right click on each protege project > Properties > Java Build Path > select `Plug-in Dependencies` > click Remove
 
-# Setup Target Platform
+# Setup the Target Platform
 
 Protégé cannot run yet: you can see some compile errors about some missing import and export packages. 
 
 ![plugin-problems](https://user-images.githubusercontent.com/2140361/33478840-fe3fe42e-d68a-11e7-8573-d1c7654057fd.png)
 
-These packages are exported by bundles that are required for Protégé to run. We need to install these bundles to Eclipse. For this, we create a new PDE "Target Platform" definition, which is the environment in which Protégé should run. Go to:
+These packages are exported by bundles that are required for Protégé to run. We need to install these bundles in Eclipse. For this, we create a new PDE "Target Platform" definition, which is the environment in which Protégé should run. Go to:
 
     Preferences > Plug-in Development > Target Platform > Add...
 
-![screen shot 2017-12-01 at 11 32 37](https://user-images.githubusercontent.com/2140361/33478970-7a1ee34c-d68b-11e7-8e85-1de917e80ac9.png)
+![preferences-target-platform-add](https://user-images.githubusercontent.com/2140361/33547014-f028632a-d8e2-11e7-89ee-2b6c1d1b28f4.png)
 
 Select the default target definition > Next
 
@@ -125,35 +125,52 @@ This will add all bundles from the eclipse installation, but we will not need al
 
 Provide a name, e.g., `Protege` and press Add... to add more bundles.
 
-![new-target-definition](https://user-images.githubusercontent.com/2140361/33479122-355a85c6-d68c-11e7-8789-7e34af5b7057.png)
+![new-target-definition-add](https://user-images.githubusercontent.com/2140361/33547016-f15e4ea8-d8e2-11e7-82b6-fed85e83f987.png)
 
 Choose Directory > Next
 
 ![target-definition-add-content](https://user-images.githubusercontent.com/2140361/33479196-847af1d6-d68c-11e7-9eb7-8b3fbb18b4dc.png)
 
-In the field "Location:", put the following directory in the location where Protégé was cloned:
+In the field "Location:" we are going to provide a location of Protégé bundles. For this, we define an path variable pointing to the location of Protégé installation. Press "Variables...":
 
-    protege/protege-desktop/target/protege-${version}-platform-independent/Protege-${version}/bundles
+![target-platform-add-directory-variables](https://user-images.githubusercontent.com/2140361/33547282-e878ceb6-d8e3-11e7-9b22-09bc6ff9cef2.png)
 
-![add-content-add-directory](https://user-images.githubusercontent.com/2140361/33479302-e09d060c-d68c-11e7-9f3d-2eded1c46fba.png)
+In the opened window press "Edit Variables..." > "New...", enter Name: `protege_home` and as the value **the full path** of of the following directory in the location where Protégé was cloned:
 
-Press Next. You will see a list of Plug-ins from this directory. If it is empty, the directory is probably wrong. Press Finish.
+    protege/protege-desktop/target/protege-${version}-platform-independent/Protege-${version}
 
-Next we select the bundles that we need. Switch to the "Content" tab of the "New Target Definition" window. In the bottom-right corner select "Group by: Location". Deselect all bundles from "${eclipse_home}". The bundles from the Protégé directory should remain selected.
+You can provide an (optional) description:
 
-![target-definition-content](https://user-images.githubusercontent.com/2140361/33479790-afa90a4e-d68e-11e7-8744-c98e0a0f3926.png)
+    The location of Protege installation
 
-Now, scroll down and manually select the bundle `org.eclipse.osgi`. That is the only additional bundle that we need for running OSGI applications from eclipse. Be careful if using the filter text field as the bundles that do not much the filter will be unchecked.
+![new-string-substitution-variable](https://user-images.githubusercontent.com/2140361/33547716-4edb9c5a-d8e5-11e7-8497-9c180db877a5.png)
 
-![new-target-definition-eclipse-bundle](https://user-images.githubusercontent.com/2140361/33480006-97c891f0-d68f-11e7-8ab9-d93c356d7621.png)
+Press OK > "Apply and Close" > select the newly created variable `protege_home` > OK.
+Uppend `/bundles` in the field "Location:"
 
-Press Finish. Select the newly created Protege target platform to be active and press "Apply and Close"
+![add-content-add-directory](https://user-images.githubusercontent.com/2140361/33548330-1ca47ab6-d8e7-11e7-9f35-a4ffe1726ac6.png)
 
-![protege-target-platform](https://user-images.githubusercontent.com/2140361/33480092-f74d1a10-d68f-11e7-9f67-a149d172f3b3.png)
+If there is a warning "Location directory does not exist" then the `protege_home` variable is probably defined incorrectly.
 
-Next, in the top menu select Project > Clean... > Clean all projects
+Press Next. You will see a list of Plug-ins from this directory (if it is empty, the location directory is probably wrong). Press Finish.
 
-All compile errors should now disappear (no red marks on the projects).
+![target-platform-add-content](https://user-images.githubusercontent.com/2140361/33548521-b23a6342-d8e7-11e7-93c7-c63b97c77372.png)
+
+Next we select the bundles that we need for running Protégé. Switch to the "Content" tab of the "New Target Definition" window. In the bottom-right corner select "Group by: Location". Deselect all bundles from "${eclipse_home}". The bundles from the "${protege_home}/bundles" directory should remain selected.
+
+![target-definition-content](https://user-images.githubusercontent.com/2140361/33549080-a405a136-d8e9-11e7-8664-52bc12e6254e.png)
+
+Now type in the filter text field: `org.eclipse.osgi` and select the bundle that matches this name.
+
+![new-target-definition-eclipse-bundle](https://user-images.githubusercontent.com/2140361/33548704-6578cf7a-d8e8-11e7-8db8-69f725b88d4c.png)
+
+Press Finish. Ensure that the newly created Protege target platform is active and press "Apply and Close"
+
+<img width="709" alt="protege-active-target-patform" src="https://user-images.githubusercontent.com/2140361/33555311-32bef47a-d900-11e7-8dc8-af11e72d878f.png">
+
+Next, in the top menu select Project > Clean... > Clean all projects > Clean
+
+All compile errors should now disappear (there should be no red marks on the projects).
 
 # Create Protégé run/debug configuration
 
@@ -171,37 +188,88 @@ In the bundles ensure that the start level of all bundles except for `org.eclips
 
 ![run-configuration-bundles](https://user-images.githubusercontent.com/2140361/33480908-8ef8ea40-d692-11e7-9eca-d177d55c3002.png)
 
-In the arguments tab, remove all existing entries and supply as program arguments
+In the arguments tab, remove all existing entries and supply as program arguments:
 
     -nosplash -consoleLog
 
-and as VM arguments
+and as VM arguments (long string!):
 
-    -Xms250M -Xmx1G -Dosgi.noShutdown=true -Dlogback.configurationFile=${workspace_loc:protege-desktop/src/main/logging/conf/logback.xml} -Declipse.ignoreApp=true
+    -Xms250M -Xmx1G -Dosgi.noShutdown=true -Declipse.ignoreApp=true -Dlogback.configurationFile=${protege_home}/conf/logback.xml -Dorg.protege.plugin.dir=${protege_home}/plugins
 
-![run-configurations-arguments](https://user-images.githubusercontent.com/2140361/33366912-04b657d8-d4ed-11e7-9c89-404102e90809.png)
+![run-configuration-arguments](https://user-images.githubusercontent.com/2140361/33549462-ddae1714-d8ea-11e7-82e5-4796f3732682.png)
 
-Be careful not to introduce new spaces or line breaks! Just copy and paste the values from the above text.
+Be careful not to introduce new spaces or line breaks! It is recommended to just copy and paste the values from the above text fields.
+
+Next on the "Settings" tab make sure that "Clear the configuration area before launching" is checked.
+
+![run-configurations-settings](https://user-images.githubusercontent.com/2140361/33549573-44d33f00-d8eb-11e7-8a22-aefa2a768599.png)
 
 Now start Protégé by pressing "Run".
 
-[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/protege-up.png]]
+![protege-running](https://user-images.githubusercontent.com/2140361/33555147-8af60aa8-d8ff-11e7-9138-956d383e8753.png)
 
-If there are no errors but Protege does not start, double check that the default start level is set to 1 and the default auto-start set to true (see above). If all settings are fine, try the fix described in [Runtime problems](#runtime-problems).
+If there are no errors but Protégé does not start, double check that the default start level is set to 1 and the default auto-start set to true (see above). If all settings are fine, try the fix described in [Runtime problems](#runtime-problems).
 
 Once the configuration has been created and used, it is accessible from the Run menu as well as the Run and Debug history.
 
+A brief explanation for the launch configuration settings:
+
+- the settings `default start level = 1` and `default auto-start=true` are needed to make sure that all Protégé bundles are started. When running Protégé from the command line, the project "protege-launcher" is responsible for this, but in eclipse we can only use the native eclipse OSGi launcher configuration.
+- without `-noSplash` option, the Protégé window down not show up for some reason.
+- the `-consoleLog` option is needed so that OSGi runtime errors, such as missing imports or packages, are displayed in the console
+- without the `-Dosgi.noShutdown=true` switch, Protégé will close shortly after it starts
+- the switch `-Declipse.ignoreApp=true` is to tell that there is no application service. Without it, an exception will be thrown like: `java.lang.IllegalStateException: Unable to acquire application service. Ensure that the org.eclipse.core.runtime bundle is resolved and started (see config.ini).`
+- the switch `-Dlogback.configurationFile=${protege_home}/conf/logback.xml` points to the location of logback configuration file needed for logging
+- the switch `-Dorg.protege.plugin.dir=${protege_home}/plugins` points to the location where Protégé plugins should be installed (see [Protege Plugins](#protege-plugins)).
+- finally, the Setting `Clear the configuration area before launching` ensures that no information persists between the runs. This is especially important when changing configurations or external files, such as adding or removing bundles.
+
 # Protege Plugins
 
-If Protégé runs from the PDE configuration created above, one cannot install plugins from the Protégé interface. All plugins have to be added to the target platform. The easiest way to do so is to first start Protégé from the location it was cloned:
+If Protégé runs from the PDE configuration created above, it is possible to install plugins from the Protégé interface. In this case, the installed plugins will be placed in the location defined by the `org.protege.plugin.dir` java preference key. In our debug/run configuration, we set this location to the plugins directory of the Protégé installation: 
 
-    protege/protege-desktop/target/protege-${version}-platform-independent/Protege-${version}/ 
+    -Dorg.protege.plugin.dir=${protege_home}/plugins 
 
-Then install the plugins from the Protégé interface as usual. The plugins will be then downloaded in the `plugins` sub-directory. After that, edit the configuration for the Protégé target platform:
+However, the plugins saved in this directory have to be included in the list of bundles of the run/debug configuration, so that work from Protégé. In the following, we demonstrate how to do that.
 
-    Preferences > Target Platform > Protege > Edit...
+Start Protégé using the run/debug configuration created as described in the previous section.
+From the Protégé menu open File > Check for plugins...
+Select the "DL Query" plugin and press "Install".
 
-and add the location of the `plugins` directory where the plugins were installed. Make sure to select them in the Content tab and in the Protégé run configuration. After that, the plugins should work from Protégé.
+![automatic-update-dl-query](https://user-images.githubusercontent.com/2140361/33555111-65e6367a-d8ff-11e7-8697-f8a879f4dbc5.png)
+
+Although Protégé says that "Updates will take effect when you next start Protege", we can verify that the installed plugin is already loaded in Protégé. Open Window > Tabs > DL Query:
+
+![window-tabs-dl-query](https://user-images.githubusercontent.com/2140361/33555078-4a53c292-d8ff-11e7-9b99-84f4a7e1de53.png)
+![protege-dl-query-tab](https://user-images.githubusercontent.com/2140361/33556257-8c464a86-d903-11e7-8311-4fdf24e418af.png)
+
+Now if we quit Protégé and start it again, we will no longer see this tab. This is because the DL Query plugin is not yet present in the list of Plugins of the Protégé run/debug configuration. To add the plugin, we need to modify the target platform definition [created before](#setup-target-platform). 
+
+Open Preferences > Plug-in Development > Target Platform > Protege (double click or press "Edit...")
+
+In the Locations tab press "Add..." > select "Directory" 
+
+![preferences-target-platform-add-directory](https://user-images.githubusercontent.com/2140361/33554947-eda6ee16-d8fe-11e7-86a6-6cb991c8a924.png)
+
+Press "Next" and enter Location:
+
+    ${protege_home}/plugins
+
+Press "Finish". In the "Content" tab of the "Edit Target Definition" window select "Group by: Location" in the bottom right corner and select all plugins in the "${protege_home}/plugins" location. 
+
+![target-platform-content-plugins](https://user-images.githubusercontent.com/2140361/33554911-cfb4a6be-d8fe-11e7-884a-232fdbfceb31.png)
+
+Press "Finish" > "Apply and Close".
+
+
+Finally, open the Protege run/debug configuration and select the new bundles in the Target Platform, ensuring that they have the default Start Level and Auto-Start.
+
+![run-configurations-protege-bundles-dl-query](https://user-images.githubusercontent.com/2140361/33554823-83343c50-d8fe-11e7-880d-8e71470529ec.png)
+
+After pressing "Run" the "DL Query" tab should appear in the Protégé Window > Tabs menu.
+
+We can als verify that the DL Query plugin is loaded by opening the Protégé log.
+
+![protege-log](https://user-images.githubusercontent.com/2140361/33554765-52a28272-d8fe-11e7-808f-616f2bb93b98.png)
 
 # Troubleshooting
 
