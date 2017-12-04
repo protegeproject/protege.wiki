@@ -229,7 +229,7 @@ If Protégé runs from the PDE configuration created above, it is possible to in
 
     -Dorg.protege.plugin.dir=${protege_home}/plugins 
 
-However, work from Protégé, the plugins saved in this directory have to be included in the list of bundles of the run/debug configuration. In the following, we demonstrate how to do that.
+To work from Protégé, however, the plugins saved in this directory have to be included in the list of bundles of the run/debug configuration. In the following, we demonstrate how to do that.
 
 Start Protégé using the run/debug configuration created as described in the previous section.
 From the Protégé menu open File > Check for plugins...
@@ -281,7 +281,7 @@ In the Protégé target definition switch to the Content tab, select "Group by: 
 
 <img width="666" alt="protege-target-definition-cellfie" src="https://user-images.githubusercontent.com/2140361/33580924-395576de-d94f-11e7-8989-886d883874ca.png">
 
-Press Finish > Apply and Close
+Press "Finish" > "Apply and Close"
 
 Now open the Protégé run configuration, check "cellfie" in the list of Bundles, and press "Run":
 
