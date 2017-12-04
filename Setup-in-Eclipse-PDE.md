@@ -135,11 +135,11 @@ In the field "Location:" we are going to provide a location of Protégé bundles
 
 ![target-platform-add-directory-variables](https://user-images.githubusercontent.com/2140361/33547282-e878ceb6-d8e3-11e7-9b22-09bc6ff9cef2.png)
 
-In the opened window press "Edit Variables..." > "New...", enter Name: `protege_home` and as the value **the full path** of of the following directory in the location where Protégé was cloned:
+In the opened window press "Edit Variables..." > "New...", enter Name: `protege_home` and as the value **the full path** of of the following directory in the location where Protégé was cloned (or use the "Browse..." button to navigate to this location):
 
     protege/protege-desktop/target/protege-${version}-platform-independent/Protege-${version}
 
-You can provide an (optional) description:
+You can provide an (optional) description such as:
 
     The location of Protege installation
 
@@ -152,7 +152,7 @@ Uppend `/bundles` in the field "Location:"
 
 If there is a warning "Location directory does not exist" then the `protege_home` variable is probably defined incorrectly.
 
-Press Next. You will see a list of Plug-ins from this directory (if it is empty, the location directory is probably wrong). Press Finish.
+Press Next. You will see a list of plug-ins from this directory (if it is empty, double check the location directory). Press Finish.
 
 ![target-platform-add-content](https://user-images.githubusercontent.com/2140361/33548521-b23a6342-d8e7-11e7-93c7-c63b97c77372.png)
 
@@ -214,8 +214,8 @@ Once the configuration has been created and used, it is accessible from the Run 
 
 A brief explanation for the launch configuration settings:
 
-- the settings `default start level = 1` and `default auto-start=true` are needed to make sure that all Protégé bundles are started. When running Protégé from the command line, the project "protege-launcher" is responsible for this, but in eclipse we can only use the native eclipse OSGi launcher configuration.
-- without `-noSplash` option, the Protégé window down not show up for some reason.
+- the settings `default start level = 1` and `default auto-start=true` are needed to make sure that all Protégé bundles are started. When running Protégé from the command line, the project "protege-launcher" is responsible to start the bundles, but in eclipse we can only use the native eclipse OSGi launcher configuration for this.
+- without `-noSplash` option, the Protégé window does not show up for some reason.
 - the `-consoleLog` option is needed so that OSGi runtime errors, such as missing imports or packages, are displayed in the console
 - without the `-Dosgi.noShutdown=true` switch, Protégé will close shortly after it starts
 - the switch `-Declipse.ignoreApp=true` is to tell that there is no application service. Without it, an exception will be thrown like: `java.lang.IllegalStateException: Unable to acquire application service. Ensure that the org.eclipse.core.runtime bundle is resolved and started (see config.ini).`
@@ -225,11 +225,11 @@ A brief explanation for the launch configuration settings:
 
 # Protege Plugins
 
-If Protégé runs from the PDE configuration created above, it is possible to install plugins from the Protégé interface. In this case, the installed plugins will be placed in the location defined by the `org.protege.plugin.dir` java preference key. In our debug/run configuration, we set this location to the plugins directory of the Protégé installation: 
+If Protégé runs from the PDE configuration created above, it is possible to install plugins from the Protégé interface. In this case, the installed plugins will be placed in the location defined by the `org.protege.plugin.dir` java preference key. In our debug/run configuration, we set this location to the plugins directory of the Protégé installation, but one can, in principle, use any other directory: 
 
     -Dorg.protege.plugin.dir=${protege_home}/plugins 
 
-However, the plugins saved in this directory have to be included in the list of bundles of the run/debug configuration, so that work from Protégé. In the following, we demonstrate how to do that.
+However, work from Protégé, the plugins saved in this directory have to be included in the list of bundles of the run/debug configuration. In the following, we demonstrate how to do that.
 
 Start Protégé using the run/debug configuration created as described in the previous section.
 From the Protégé menu open File > Check for plugins...
@@ -242,7 +242,7 @@ Although Protégé says that "Updates will take effect when you next start Prote
 ![window-tabs-dl-query](https://user-images.githubusercontent.com/2140361/33555078-4a53c292-d8ff-11e7-9b99-84f4a7e1de53.png)
 ![protege-dl-query-tab](https://user-images.githubusercontent.com/2140361/33556257-8c464a86-d903-11e7-8311-4fdf24e418af.png)
 
-Now if we quit Protégé and start it again, we will no longer see this tab. This is because the DL Query plugin is not yet present in the list of Plugins of the Protégé run/debug configuration. To add the plugin, we need to modify the target platform definition [created before](#setup-target-platform). 
+Now if we quit Protégé and start it again, we will no longer see this tab. This is because the DL Query plugin is not yet present in the list of plug-ins of the Protégé run/debug configuration. To add the plugin, we need to modify the target platform definition [created before](#setup-target-platform). 
 
 Open Preferences > Plug-in Development > Target Platform > Protege (double click or press "Edit...")
 
@@ -250,7 +250,7 @@ In the Locations tab press "Add..." > select "Directory"
 
 ![preferences-target-platform-add-directory](https://user-images.githubusercontent.com/2140361/33554947-eda6ee16-d8fe-11e7-86a6-6cb991c8a924.png)
 
-Press "Next" and enter Location:
+Press "Next" and enter the Location:
 
     ${protege_home}/plugins
 
@@ -267,9 +267,9 @@ Finally, open the Protege run/debug configuration and select the new bundles in 
 
 After pressing "Run" the "DL Query" tab should appear in the Protégé Window > Tabs menu.
 
-We can als verify that the DL Query plugin is loaded by opening the Protégé log.
+We can also verify that the DL Query plugin is loaded by opening the Protégé log.
 
-![protege-log](https://user-images.githubusercontent.com/2140361/33554765-52a28272-d8fe-11e7-808f-616f2bb93b98.png)
+<img width="682" alt="protege-log" src="https://user-images.githubusercontent.com/2140361/33554765-52a28272-d8fe-11e7-808f-616f2bb93b98.png">
 
 # Troubleshooting
 
