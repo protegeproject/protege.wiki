@@ -131,7 +131,7 @@ Choose Directory > Next
 
 ![target-definition-add-content](https://user-images.githubusercontent.com/2140361/33479196-847af1d6-d68c-11e7-9eb7-8b3fbb18b4dc.png)
 
-In the field "Location:" we are going to provide a location of Protégé bundles. For this, we define an path variable pointing to the location of Protégé installation. Press "Variables...":
+In the field "Location:" we are going to provide a location of Protégé bundles. For this, we define a string substitution variable pointing to the location of Protégé installation. Press "Variables...":
 
 ![target-platform-add-directory-variables](https://user-images.githubusercontent.com/2140361/33547282-e878ceb6-d8e3-11e7-9b22-09bc6ff9cef2.png)
 
@@ -270,6 +270,28 @@ After pressing "Run" the "DL Query" tab should appear in the Protégé Window > 
 We can also verify that the DL Query plugin is loaded by opening the Protégé log.
 
 <img width="682" alt="protege-log" src="https://user-images.githubusercontent.com/2140361/33554765-52a28272-d8fe-11e7-808f-616f2bb93b98.png">
+
+To see how the list of plugins can be extended, let us now add another plugin Cellfie from the Protégé File > Check for plugins... menu.
+
+<img width="754" alt="install-cellfie-plugin" src="https://user-images.githubusercontent.com/2140361/33579944-b314d34c-d94b-11e7-8e01-82f1fda9e753.png">
+
+Close Protégé. Open Eclipse Preferences > Plug-in Development > Target Platform > Add... > Edit
+
+In the Protégé target definition switch to the Content tab, select "Group by: Location" in the bottom right corner, and check "cellfie" under the ${protege_home}/plugins location:
+
+<img width="666" alt="protege-target-definition-cellfie" src="https://user-images.githubusercontent.com/2140361/33580924-395576de-d94f-11e7-8989-886d883874ca.png">
+
+Press Finish > Apply and Close
+
+Now open the Protégé run configuration, check "cellfie" in the list of Bundles, and press "Run":
+
+<img width="728" alt="protege-run-configuration-cellfie" src="https://user-images.githubusercontent.com/2140361/33581096-c7f3b446-d94f-11e7-81de-2ba6ff0ba00d.png">
+
+The cellfie plugin should be loaded, which can be verified from the Protégé log and from the Protégé Tools menu: 
+
+<img width="656" alt="protege-log-cellfie" src="https://user-images.githubusercontent.com/2140361/33581370-e712abb0-d950-11e7-9824-f78cfecfb6b9.png">
+
+<img width="458" alt="protege-tools-celfie" src="https://user-images.githubusercontent.com/2140361/33581505-694516d6-d951-11e7-9ab0-b7e792e05457.png">
 
 # Troubleshooting
 
