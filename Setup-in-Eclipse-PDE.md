@@ -291,7 +291,7 @@ The cellfie plugin should be loaded, which can be verified from the Protégé lo
 
 <img width="656" alt="protege-log-cellfie" src="https://user-images.githubusercontent.com/2140361/33581370-e712abb0-d950-11e7-9824-f78cfecfb6b9.png">
 
-<img width="458" alt="protege-tools-celfie" src="https://user-images.githubusercontent.com/2140361/33581505-694516d6-d951-11e7-9ab0-b7e792e05457.png">
+<img width="594" alt="protege-tools-cellfie" src="https://user-images.githubusercontent.com/2140361/33602077-86dfab86-d9ae-11e7-86e4-671c33649cf1.png">
 
 # Troubleshooting
 
