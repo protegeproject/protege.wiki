@@ -243,32 +243,28 @@ A brief explanation for the launch configuration settings:
 - the switch `-Dorg.protege.plugin.dir=${protege_home}/plugins` points to the location where Protégé plugins should be installed (see [Protege Plugins](#protege-plugins)).
 - finally, the Setting `Clear the configuration area before launching` ensures that no information persists between the runs. This is especially important when changing configurations or external files, such as adding or removing bundles.
 
-# Protege Plugins
+# Protege Plugins [optional]
 
-If Protégé runs from the PDE configuration created above, it is possible to install plugins from the Protégé interface. In this case, the installed plugins will be placed in the location defined by the `org.protege.plugin.dir` java preference key. In our debug/run configuration, we set this location to the plugins directory of the Protégé installation, but one can, in principle, use any other directory: 
+If Protégé runs from the PDE configuration created above, it is possible to install plugins from the Protégé interface. In this case, the installed plugins will be placed in the location defined by the java preference key `org.protege.plugin.dir`. In our debug/run configuration, we set this location to the plugins directory of the Protégé installation, but one can, in principle, use any other directory: 
 
     -Dorg.protege.plugin.dir=${protege_home}/plugins 
 
 To work from Protégé, however, the plugins saved in this directory have to be included in the list of bundles of the run/debug configuration. In the following, we demonstrate how to do that.
 
 Start Protégé using the run/debug configuration created as described in the previous section.
+
 From the Protégé menu open File > Check for plugins...
-Select the "DL Query" plugin and press "Install".
+Select the "Cellfie" plugin and press "Install".
 
-![automatic-update-dl-query](https://user-images.githubusercontent.com/2140361/33555111-65e6367a-d8ff-11e7-8697-f8a879f4dbc5.png)
+<img width="675" alt="install-cellfie-plugin" src="https://user-images.githubusercontent.com/2140361/33662550-64419bb4-da8c-11e7-8d0a-66344fa4d396.png">
 
-Although Protégé says that "Updates will take effect when you next start Protege", we can verify that the installed plugin is already loaded in Protégé. Open Window > Tabs > DL Query:
-
-![window-tabs-dl-query](https://user-images.githubusercontent.com/2140361/33555078-4a53c292-d8ff-11e7-9b99-84f4a7e1de53.png)
-![protege-dl-query-tab](https://user-images.githubusercontent.com/2140361/33556257-8c464a86-d903-11e7-8311-4fdf24e418af.png)
-
-Now if we quit Protégé and start it again, we will no longer see this tab. This is because the DL Query plugin is not yet present in the list of plug-ins of the Protégé run/debug configuration. To add the plugin, we need to modify the target platform definition [created before](#setup-target-platform). 
+After the installation, Protégé warns that "Updates will take effect when you next start Protege". However, if we quit and start Protégé again, there will be still no new menu "Tools > Create axioms from Excell workbook..." that the plugin should add. This is because the Cellfie plugin is not yet present in the list of plug-ins of the Protégé run/debug configuration. To add the plugin, we need to modify the target platform definition [created before](#setup-target-platform). 
 
 Open Preferences > Plug-in Development > Target Platform > Protege (double click or press "Edit...")
 
 In the Locations tab press "Add..." > select "Directory" 
 
-![preferences-target-platform-add-directory](https://user-images.githubusercontent.com/2140361/33554947-eda6ee16-d8fe-11e7-86a6-6cb991c8a924.png)
+<img width="798" alt="target-platform-add-content" src="https://user-images.githubusercontent.com/2140361/33662837-a871419e-da8d-11e7-997a-560d8efcb3c2.png">
 
 Press "Next" and enter the Location:
 
@@ -276,42 +272,48 @@ Press "Next" and enter the Location:
 
 Press "Finish". In the "Content" tab of the "Edit Target Definition" window select "Group by: Location" in the bottom right corner and select all plugins in the "${protege_home}/plugins" location. 
 
-![target-platform-content-plugins](https://user-images.githubusercontent.com/2140361/33554911-cfb4a6be-d8fe-11e7-884a-232fdbfceb31.png)
+<img width="790" alt="target-definition-content-plugins" src="https://user-images.githubusercontent.com/2140361/33662935-27ee82ba-da8e-11e7-8557-7c2060ef2ba2.png">
 
 Press "Finish" > "Apply and Close".
 
 
 Finally, open the Protege run/debug configuration and select the new bundles in the Target Platform, ensuring that they have the default Start Level and Auto-Start.
 
-![run-configurations-protege-bundles-dl-query](https://user-images.githubusercontent.com/2140361/33554823-83343c50-d8fe-11e7-880d-8e71470529ec.png)
+<img width="820" alt="run-configuration-cellfie" src="https://user-images.githubusercontent.com/2140361/33665389-14fd737e-da97-11e7-80dc-dee091158a09.png">
 
-After pressing "Run" the "DL Query" tab should appear in the Protégé Window > Tabs menu.
+After pressing "Run" the "Create axioms from Excell workbook..." menu should appear in the Protégé Tools menu.
 
-We can also verify that the DL Query plugin is loaded by opening the Protégé log.
+<img width="590" alt="protege-tools-create-axioms-from-excell" src="https://user-images.githubusercontent.com/2140361/33665568-a610618c-da97-11e7-8e6c-1326fcdfec74.png">
 
-<img width="682" alt="protege-log" src="https://user-images.githubusercontent.com/2140361/33554765-52a28272-d8fe-11e7-808f-616f2bb93b98.png">
+We can also verify that the Cellfie plugin is loaded by opening the Protégé log:
 
-To see how the list of plugins can be extended, let us now add another plugin Cellfie from the Protégé File > Check for plugins... menu.
+<img width="691" alt="protege-log-cellfie" src="https://user-images.githubusercontent.com/2140361/33665657-f761e0ec-da97-11e7-926f-8ce8f2b6428f.png">
 
-<img width="754" alt="install-cellfie-plugin" src="https://user-images.githubusercontent.com/2140361/33579944-b314d34c-d94b-11e7-8e01-82f1fda9e753.png">
+To see how the list of plugins can be extended, let us now install another plugin "DL Query" from the Protégé File > Check for plugins... menu.
 
-Close Protégé. Open Eclipse Preferences > Plug-in Development > Target Platform > Add... > Edit
+<img width="683" alt="install-dl-query-plugin" src="https://user-images.githubusercontent.com/2140361/33665899-9ac4cab0-da98-11e7-8ded-139b236c04d6.png">
 
-In the Protégé target definition switch to the Content tab, select "Group by: Location" in the bottom right corner, and check "cellfie" under the ${protege_home}/plugins location:
+After installing, close Protégé. Open Eclipse Preferences > Plug-in Development > Target Platform > Protege > Edit
 
-<img width="666" alt="protege-target-definition-cellfie" src="https://user-images.githubusercontent.com/2140361/33580924-395576de-d94f-11e7-8989-886d883874ca.png">
+In the Protégé target definition switch to the Content tab, select "Group by: Location" in the bottom right corner, and check "org.coode.dlquery" under the ${protege_home}/plugins location:
+
+<img width="702" alt="target-platform-content-org-coode-dlquery" src="https://user-images.githubusercontent.com/2140361/33666187-8c9fdd02-da99-11e7-952c-917c48423380.png">
 
 Press "Finish" > "Apply and Close"
 
-Now open the Protégé run configuration, check "cellfie" in the list of Bundles, and press "Run":
+Now open the Protégé run configuration, check "org.coode.dlquery" in the list of Bundles, and press "Run":
 
-<img width="728" alt="protege-run-configuration-cellfie" src="https://user-images.githubusercontent.com/2140361/33581096-c7f3b446-d94f-11e7-81de-2ba6ff0ba00d.png">
+<img width="805" alt="run-configuration-dl-query" src="https://user-images.githubusercontent.com/2140361/33666364-0d1d86f0-da9a-11e7-9b4f-52615cd4c8f2.png">
 
-The cellfie plugin should be loaded, which can be verified from the Protégé log and from the Protégé Tools menu: 
+The DL Query plugin should be loaded, which can be verified by the presence of the "Window > Tabs > DL Query" menu of Protégé: 
 
-<img width="656" alt="protege-log-cellfie" src="https://user-images.githubusercontent.com/2140361/33581370-e712abb0-d950-11e7-9824-f78cfecfb6b9.png">
+<img width="589" alt="window-tabs-dl-query" src="https://user-images.githubusercontent.com/2140361/33666650-fac8db02-da9a-11e7-8773-403505a79db4.png">
 
-<img width="594" alt="protege-tools-cellfie" src="https://user-images.githubusercontent.com/2140361/33602077-86dfab86-d9ae-11e7-86e4-671c33649cf1.png">
+<img width="624" alt="protege-dl-query" src="https://user-images.githubusercontent.com/2140361/33666654-fd2f766c-da9a-11e7-9075-9e0194fe26f3.png">
+
+We can also verify that the DL Query plugin is loaded by opening the Protégé log:
+
+<img width="669" alt="protege-log-dl-query" src="https://user-images.githubusercontent.com/2140361/33666728-2e9cce84-da9b-11e7-8d5b-80b6b6b3749c.png">
 
 # Troubleshooting
 
