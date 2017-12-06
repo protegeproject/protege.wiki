@@ -12,11 +12,13 @@ Specifically these components are necessary: Java IDE, Git client, Maven integra
 
 To obtain PDE, in the top menu, select "Help" > "Install New Software". 
 
-[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/installing-software.png]]
+<img width="743" alt="install-new-software" src="https://user-images.githubusercontent.com/2140361/33655662-ff67339c-da73-11e7-84bc-8dda4d229779.png">
 
-Search for PDE, select it and click "Next". In the next window "Install Details", click "Next". Accept the license agreement and select "Finish". You will need to restart Eclipse.
+Select Work with: "--All Available Sites--", in the search field enter "pde", check "Eclipse Plugin Development Tools".
 
-[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/screen-pde.png]]
+<img width="641" alt="install-pde" src="https://user-images.githubusercontent.com/2140361/33655887-ac266fa8-da74-11e7-9daf-b72c85ab99a8.png">
+
+Click "Next". Accept the license agreement and select "Finish". We will need to restart Eclipse (but can do it after installing other plugins).
 
 ### 3. ANSI Escape in Console [optional]
 
@@ -26,30 +28,37 @@ This plugin can be used to display the coloured Protege log messages in Eclipse 
 
 To install go to "Help" > "Eclipse Marketplace".
 
-Search for "ANSI Escape in Console". When found, click "Install".
+<img width="744" alt="eclipse-marketplace" src="https://user-images.githubusercontent.com/2140361/33656023-120011c6-da75-11e7-99f4-939fbba07b02.png">
+
+Search for `ansi escape in console`. When found, click "Install" > accept the license > finish > restart Eclipse.
+
+<img width="671" alt="ansi-escape-in-console" src="https://user-images.githubusercontent.com/2140361/33656115-5ec295ce-da75-11e7-8fb6-49677268a21f.png">
 
 # Clone Protégé in Eclipse
 
-Click on the "open perspective" icon in the upper right.
+Click on the "open perspective" icon <img width="24" alt="open-perspective-icon" src="https://user-images.githubusercontent.com/2140361/33656966-1f3535c6-da78-11e7-8d71-4c828eeba6d5.png">
+in the upper right or from the top menu go to: 
 
-[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/perspective.png]]
+    Window > Perspective > Open Perspective > Other...
 
-Select the "Git" perspective. Choose "clone a git repository" (button ![clone-repository-button](https://user-images.githubusercontent.com/2140361/33477766-31cf6ce6-d687-11e7-95fd-a6c426cdfdab.png))
- and enter as URI 
+<img width="580" alt="eclipse-open-perspective" src="https://user-images.githubusercontent.com/2140361/33656592-c8a6bbb8-da76-11e7-914f-799d6413800c.png">
+
+Select the "Git" perspective <img width="37" alt="screen shot 2017-11-30 at 11 26 25" src="https://user-images.githubusercontent.com/2140361/33657055-6301c2ce-da78-11e7-8d17-633b0bea9fff.png">
+. Choose "clone a git repository" <img width="20" alt="clone-git-repository" src="https://user-images.githubusercontent.com/2140361/33657213-dd84c244-da78-11e7-8537-814bbf45dec5.png"> and enter as URI: 
 
     https://github.com/protegeproject/protege.git
 
-Click "Next". In the "Branch Selection" dialog select only `master` and click Next. In the "Local Destination" dialog, select a suitable destination directory and select "Finish". Finally, switch back to the "Java" perspective (the icon with the "J" on the top right). 
+Click "Next". In the "Branch Selection" dialog select only the `master` branch and click Next. In the "Local Destination" dialog, select a suitable destination directory and select "Finish". Finally, switch back to the "Java" perspective <img width="20" alt="java-perspective" src="https://user-images.githubusercontent.com/2140361/33657338-4c5abd0e-da79-11e7-8f78-05034df8b9cc.png"> (in the top right corner). 
 
-# Import the Protégé Projects to Eclipse workspace
+# Import the Protégé Projects to Eclipse
 
 In the top menu of Eclipse, select File > Import > Maven > Existing Maven Projects, click "Next". 
 
-[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/import-maven.png]]
+<img width="587" alt="import-existing-maven-projects" src="https://user-images.githubusercontent.com/2140361/33657748-865aabbc-da7a-11e7-9658-1134bec54d62.png">
 
-In the "Maven Projects" dialog, indicate as "Root Directory" the directory where Protégé was cloned in the previous step, then click "Finish".
+In the "Maven Projects" dialog, indicate as "Root Directory" the directory where Protégé was cloned in the previous step, ensure that all protege projects are selected, and click "Finish".
 
-[[https://raw.githubusercontent.com/protegeproject/github-wiki-resources/master/protege/Developer-Documentation/maven-projects.png]]
+<img width="820" alt="import-maven-projects" src="https://user-images.githubusercontent.com/2140361/33657601-1f1c7912-da7a-11e7-84e9-4f5d8c494499.png">
 
 # Convert Protege projects to Plug-ins
 
@@ -57,45 +66,51 @@ In the left panel, right click on the project protege-common: Configure > Conver
 
 (if you do not see "Convert to Plug-in Projects" under Configure then most likely Eclipse PDE is not installed)
 
-![convert-to-plugin-projects](https://user-images.githubusercontent.com/2140361/33344388-2823efa0-d489-11e7-9ecc-b1365d4a2593.png)
+<img width="646" alt="convert-to-plugin-projects" src="https://user-images.githubusercontent.com/2140361/33657900-095bd77a-da7b-11e7-92ed-335bff315491.png">
 
 Select the projects protege-common, protege-editor-core, protege-editor-owl and click "Finish".
 
-![convert-existing-projects](https://user-images.githubusercontent.com/2140361/33344396-2b407ffa-d489-11e7-93a1-5a12cf51da16.png)
+<img width="554" alt="convert-existing-projects" src="https://user-images.githubusercontent.com/2140361/33657971-48c440aa-da7b-11e7-81c7-eb39ef872f1e.png">
 
 # Compile Protégé 
 
 Rightclick on protege-parent in the package explorer, select "Maven" > "Select Maven Profiles".
 
-![select-maven-profiles](https://user-images.githubusercontent.com/2140361/33478169-abf3e74e-d688-11e7-9eba-5547192bb8a7.png)
+<img width="676" alt="select-maven-profiles" src="https://user-images.githubusercontent.com/2140361/33658065-984db98a-da7b-11e7-87fd-9df7cb52e103.png">
 
 Tick "ide" and click "Ok".
 
-![maven-profile-selection](https://user-images.githubusercontent.com/2140361/33344406-339b23ee-d489-11e7-9007-74316907a1df.png)
+<img width="554" alt="select-maven-profiles-ide" src="https://user-images.githubusercontent.com/2140361/33658110-ccd35c8c-da7b-11e7-8d12-e4248280a977.png">
 
 This flag tells maven to prepare files and configurations so that the projects can be used in eclipse.
 
-Now right-click on protege-parent again, select "Run as" and choose "Maven install".
+Now right-click on protege-parent again, select "Run as" and choose "Maven install" to compile Protégé.
+
+<img width="605" alt="run-as-maven-install" src="https://user-images.githubusercontent.com/2140361/33658160-02eb24e4-da7c-11e7-8128-1a944ff8cd8f.png">
 
 # Update the Class Path
 
-Maven generates new MANIFEST.MF files in the META-INF folders of the projects which contain some settings for the projects class path. To apply these settings, one needs to update the class path of the projects in eclipse. Right click on protege-common: Plug-in Tools > Update Class path...
+Maven generates new MANIFEST.MF files in the META-INF folders of the projects which contain some settings for the projects class path. To apply these settings, one needs to update the class path of the projects in eclipse. 
 
-![update-classpath](https://user-images.githubusercontent.com/2140361/33344409-36946f4c-d489-11e7-86aa-efa5add99cbe.png)
+Right click on protege-common: Plug-in Tools > Update Class path...
+
+<img width="543" alt="plugin-tools-update-classpath" src="https://user-images.githubusercontent.com/2140361/33658377-c11f4ca6-da7c-11e7-9e22-495741c05e49.png">
 
 Select all projects (that were converted to plugins before) > Finish.
 
-![update-java-class-path](https://user-images.githubusercontent.com/2140361/33371596-91ae425a-d4fb-11e7-8fe8-234d23f5d081.png)
+<img width="573" alt="update-java-classpath" src="https://user-images.githubusercontent.com/2140361/33658420-f0ed9686-da7c-11e7-9aba-c10df30ee65d.png">
 
 # Restore Maven Dependencies 
 
-After updating the Plug-in class path, maven dependencies are removed from the classpath. To restore them, right click on protege-parent: Maven > Update Project...
+After updating the Plug-in class path, maven dependencies are removed from the classpath. 
 
-![maven-update-project](https://user-images.githubusercontent.com/2140361/33344469-650cc3ba-d489-11e7-9ec5-eaac6c131295.png)
+To restore them, right click on protege-parent: Maven > Update Project...
+
+<img width="595" alt="maven-update-project" src="https://user-images.githubusercontent.com/2140361/33658525-4d6c8a16-da7d-11e7-9b68-ca823b6f91ec.png">
 
 Ensure that all protege-* projects are selected and press OK.
 
-![update-maven-project](https://user-images.githubusercontent.com/2140361/33344472-66fb0b14-d489-11e7-8084-778d92d54481.png)
+<img width="637" alt="update-maven-project" src="https://user-images.githubusercontent.com/2140361/33658571-7e43f6ce-da7d-11e7-8b45-30495b8ecd5d.png">
 
 # Remove Plug-in Dependencies [optional]
 
@@ -103,37 +118,39 @@ Now the classpath of each Protege project converted to Plug-in Projects will con
 
 Open each protege project in the Package Explorer, right click on `Plug-in Dependencies` > Build Path > Remove from Build Path. 
 
+<img width="726" alt="remove-from-the-build-path" src="https://user-images.githubusercontent.com/2140361/33658665-d34d22da-da7d-11e7-9e2a-97330fee142e.png">
+
 Alternatively, right click on each protege project > Properties > Java Build Path > select `Plug-in Dependencies` > click Remove
 
 # Setup the Target Platform
 
 Protégé cannot run yet: you can see some compile errors about some missing import and export packages. 
 
-![plugin-problems](https://user-images.githubusercontent.com/2140361/33478840-fe3fe42e-d68a-11e7-8573-d1c7654057fd.png)
+<img width="895" alt="compile-problems" src="https://user-images.githubusercontent.com/2140361/33658843-67932908-da7e-11e7-8134-4eedef6222d5.png">
 
 These packages are exported by bundles that are required for Protégé to run. We need to install these bundles in Eclipse. For this, we create a new PDE "Target Platform" definition, which is the environment in which Protégé should run. Go to:
 
     Preferences > Plug-in Development > Target Platform > Add...
 
-![preferences-target-platform-add](https://user-images.githubusercontent.com/2140361/33547014-f028632a-d8e2-11e7-89ee-2b6c1d1b28f4.png)
+<img width="693" alt="preferences-target-platform" src="https://user-images.githubusercontent.com/2140361/33659030-03fa47cc-da7f-11e7-849b-63b86d055af5.png">
 
 Select the default target definition > Next
 
-![default-target-definition](https://user-images.githubusercontent.com/2140361/33479018-b05b37f8-d68b-11e7-9d38-eff812d886eb.png)
+<img width="679" alt="target-definition-default" src="https://user-images.githubusercontent.com/2140361/33659117-47a70d16-da7f-11e7-9bb0-0dbc5a61443f.png">
 
 This will add all bundles from the eclipse installation, but we will not need all of them.
 
 Provide a name, e.g., `Protege` and press Add... to add more bundles.
 
-![new-target-definition-add](https://user-images.githubusercontent.com/2140361/33547016-f15e4ea8-d8e2-11e7-82b6-fed85e83f987.png)
+<img width="687" alt="new-target-definition-location" src="https://user-images.githubusercontent.com/2140361/33659237-ba8cdaa4-da7f-11e7-8630-eb59cb112b29.png">
 
 Choose Directory > Next
 
-![target-definition-add-content](https://user-images.githubusercontent.com/2140361/33479196-847af1d6-d68c-11e7-9eb7-8b3fbb18b4dc.png)
+<img width="682" alt="new-target-definition-add-content" src="https://user-images.githubusercontent.com/2140361/33659304-0273a424-da80-11e7-8d6c-ec94223a2cd1.png">
 
 In the field "Location:" we are going to provide a location of Protégé bundles. For this, we define a string substitution variable pointing to the location of Protégé installation. Press "Variables...":
 
-![target-platform-add-directory-variables](https://user-images.githubusercontent.com/2140361/33547282-e878ceb6-d8e3-11e7-9b22-09bc6ff9cef2.png)
+<img width="682" alt="new-target-definition-add-content-variables" src="https://user-images.githubusercontent.com/2140361/33659424-6ce304bc-da80-11e7-94ef-20ce487e3a53.png">
 
 In the opened window press "Edit Variables..." > "New...", enter Name: `protege_home` and as the value **the full path** of of the following directory in the location where Protégé was cloned (or use the "Browse..." button to navigate to this location):
 
@@ -143,30 +160,33 @@ You can provide an (optional) description such as:
 
     The location of Protege installation
 
-![new-string-substitution-variable](https://user-images.githubusercontent.com/2140361/33547716-4edb9c5a-d8e5-11e7-8497-9c180db877a5.png)
+<img width="939" alt="new-string-substitution-variable" src="https://user-images.githubusercontent.com/2140361/33659677-60e6907e-da81-11e7-9b6a-39fd4635e8cc.png">
 
-Press OK > "Apply and Close" > select the newly created variable `protege_home` > OK.
-Uppend `/bundles` in the field "Location:"
+Press OK > "Apply and Close" > Cancel.
 
-![add-content-add-directory](https://user-images.githubusercontent.com/2140361/33548330-1ca47ab6-d8e7-11e7-9f35-a4ffe1726ac6.png)
+In the "Location:" filed of the "Add Content" window now enter
+
+    ${protege_home}/bundles/
+
+<img width="682" alt="target-platform-add-content-location-protege-home" src="https://user-images.githubusercontent.com/2140361/33659786-cdafaa4c-da81-11e7-8e39-00e2def918a1.png">
 
 If there is a warning "Location directory does not exist" then the `protege_home` variable is probably defined incorrectly.
 
 Press Next. You will see a list of plug-ins from this directory (if it is empty, double check the location directory). Press Finish.
 
-![target-platform-add-content](https://user-images.githubusercontent.com/2140361/33548521-b23a6342-d8e7-11e7-93c7-c63b97c77372.png)
+<img width="683" alt="new-target-definition-preview-content" src="https://user-images.githubusercontent.com/2140361/33659901-3d8cd92a-da82-11e7-82ae-8cba5a629487.png">
 
 Next we select the bundles that we need for running Protégé. Switch to the "Content" tab of the "New Target Definition" window. In the bottom-right corner select "Group by: Location". Deselect all bundles from "${eclipse_home}". The bundles from the "${protege_home}/bundles" directory should remain selected.
 
-![target-definition-content](https://user-images.githubusercontent.com/2140361/33549080-a405a136-d8e9-11e7-8664-52bc12e6254e.png)
+<img width="694" alt="new-target-definition-content" src="https://user-images.githubusercontent.com/2140361/33659996-9a976734-da82-11e7-90e7-413fbe5a2bac.png">
 
 Now type in the filter text field: `org.eclipse.osgi` and select the bundle that matches this name.
 
-![new-target-definition-eclipse-bundle](https://user-images.githubusercontent.com/2140361/33548704-6578cf7a-d8e8-11e7-8db8-69f725b88d4c.png)
+<img width="680" alt="select-org-eclipse-osgi" src="https://user-images.githubusercontent.com/2140361/33660082-e753ba00-da82-11e7-8e33-d6f99a714152.png">
 
 Press Finish. Ensure that the newly created Protege target platform is active and press "Apply and Close"
 
-<img width="709" alt="protege-active-target-patform" src="https://user-images.githubusercontent.com/2140361/33555311-32bef47a-d900-11e7-8dc8-af11e72d878f.png">
+<img width="667" alt="target-patform-protege-active" src="https://user-images.githubusercontent.com/2140361/33660183-43959374-da83-11e7-8b2d-bc013fbdea56.png">
 
 Next, in the top menu select Project > Clean... > Clean all projects > Clean
 
@@ -180,33 +200,33 @@ In the top menu, select
 
 Provide a name for the configuration, such as `Protege`. 
 
-Set the default start level is 1 and the default auto-start is true (upper right corner).
+Set the default start level is 1 and ensure that the default auto-start is true (in the upper right corner).
 
-![configuration-default-start](https://user-images.githubusercontent.com/2140361/33366909-01700650-d4ed-11e7-9600-2b6c1d8fc57d.png)
+<img width="378" alt="default-start-level-autostart" src="https://user-images.githubusercontent.com/2140361/33660280-9d52b7d4-da83-11e7-9f73-0213a5b6f4ce.png">
 
 In the bundles ensure that the start level of all bundles except for `org.eclipse.osgi` is set to default (0)
 
-![run-configuration-bundles](https://user-images.githubusercontent.com/2140361/33480908-8ef8ea40-d692-11e7-9eca-d177d55c3002.png)
+<img width="849" alt="run-configurations-bundles" src="https://user-images.githubusercontent.com/2140361/33660588-a69b5b2e-da84-11e7-9744-7d0e63e6547e.png">
 
-In the arguments tab, remove all existing entries and supply as program arguments:
+In the arguments tab, remove all existing entries and supply the Pogram arguments:
 
     -nosplash -consoleLog
 
-and as VM arguments (long string!):
+and as VM arguments (mind the long string!):
 
     -Xms250M -Xmx1G -Dosgi.noShutdown=true -Declipse.ignoreApp=true -Dlogback.configurationFile=${protege_home}/conf/logback.xml -Dorg.protege.plugin.dir=${protege_home}/plugins
 
-![run-configuration-arguments](https://user-images.githubusercontent.com/2140361/33549462-ddae1714-d8ea-11e7-82e5-4796f3732682.png)
+<img width="708" alt="run-configuration-arguments" src="https://user-images.githubusercontent.com/2140361/33660705-13a65c28-da85-11e7-8947-076694d3824c.png">
 
 Be careful not to introduce new spaces or line breaks! It is recommended to just copy and paste the values from the above text fields.
 
 Next on the "Settings" tab make sure that "Clear the configuration area before launching" is checked.
 
-![run-configurations-settings](https://user-images.githubusercontent.com/2140361/33549573-44d33f00-d8eb-11e7-8a22-aefa2a768599.png)
+<img width="685" alt="run-configuration-settings" src="https://user-images.githubusercontent.com/2140361/33660790-744c4d76-da85-11e7-8538-7e6df4045f2e.png">
 
 Now start Protégé by pressing "Run".
 
-![protege-running](https://user-images.githubusercontent.com/2140361/33555147-8af60aa8-d8ff-11e7-9138-956d383e8753.png)
+<img width="611" alt="protege-runs" src="https://user-images.githubusercontent.com/2140361/33660877-c21f52dc-da85-11e7-8aca-74a7cc39f1db.png">
 
 If there are no errors but Protégé does not start, double check that the default start level is set to 1 and the default auto-start set to true (see above). If all settings are fine, try the fix described in [Runtime problems](#runtime-problems).
 
