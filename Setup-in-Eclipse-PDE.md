@@ -315,6 +315,40 @@ We can also verify that the DL Query plugin is loaded by opening the Protégé l
 
 <img width="669" alt="protege-log-dl-query" src="https://user-images.githubusercontent.com/2140361/33666728-2e9cce84-da9b-11e7-8d5b-80b6b6b3749c.png">
 
+# Editing and Debugging
+
+With the setup described above it is possible to make modifications in Protégé sources and run Protégé with these modifications without manually re-complining the project (by maven). Furthermore, debugging and even [hot code replace](https://wiki.eclipse.org/FAQ_What_is_hot_code_replace%3F) should work in Eclipse as for ordinary Java projects. 
+
+To illustrate these capabilities, start Protégé in debug mode. Press the icon <img width="21" alt="debug-icon" src="https://user-images.githubusercontent.com/2140361/33719238-618fc056-db60-11e7-8064-0cdff69841ad.png"> in the Eclipse toolbar or select from the top menu:
+
+    Run > Debug 
+
+In the opened Protégé window, switch to the tab "Entities":
+
+<img width="768" alt="entities-nothing-selected" src="https://user-images.githubusercontent.com/2140361/33720469-531b865a-db64-11e7-9ac7-735f993c02ba.png">
+
+Suppose we want to change the text "Nothing Selected" on the right to "Empty". This text is configured in the class `org.protege.editor.owl.ui.util.NothingSelectedPanel` (which could be found by searching for occurrences of "Nothing Selected").
+
+<img width="526" alt="nothing-selected-panel" src="https://user-images.githubusercontent.com/2140361/33719639-b5d6b5f6-db61-11e7-844b-963475633441.png"> 
+
+Change the value of this string as follows:
+
+    public static final String NOTHING_SELECTED = "Empty";
+
+and save the file. Return to the Protégé window, switch to the tab "Active Ontology" and back to "Entities". The text should now change:
+
+<img width="768" alt="entities-empty" src="https://user-images.githubusercontent.com/2140361/33720510-71bf79b8-db64-11e7-903c-be1145e2ef49.png">
+
+The code has been replaced in the running application. Not every source modification, though, can be handled by hot code replace. If we, for example, change the border colour to blue, the Protégé window will not be updated.
+
+    private static final Color BORDER_COLOR = Color.BLUE;
+
+However, the changes will be applied next time we start Protégé:
+
+<img width="768" alt="nothing-selected-blue-border" src="https://user-images.githubusercontent.com/2140361/33720859-90090460-db65-11e7-98a0-8793b8e7e736.png">
+
+Note that the hot code replace works only if Protégé starts in the debug mode!
+
 # Troubleshooting
 
 ### Runtime problems
