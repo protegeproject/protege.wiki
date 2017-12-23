@@ -22,7 +22,7 @@ Click "Next". Accept the license agreement and select "Finish". We will need to 
 
 ### 3. ANSI Escape in Console [optional]
 
-*([does not seem to work in MacOS High Sierra](https://bugs.eclipse.org/bugs/show_bug.cgi?id=525383))*
+<del>([does not seem to work in MacOS High Sierra](https://bugs.eclipse.org/bugs/show_bug.cgi?id=525383))</del>
 
 This plugin can be used to display the coloured Protege log messages in Eclipse console, which are shown using ANSI encoding
 
