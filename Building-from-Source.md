@@ -25,3 +25,5 @@ After the build completes, a Protege Desktop distribution will be available in t
 `protege-desktop/target/protege-5.1.1-SNAPSHOT-platform-independent/Protege-5.1.1-SNAPSHOT`
 
 Use the `run.bat` or `run.sh` scripts to launch Protege Desktop.
+
+The difference with https://github.com/protegeproject/protege-distribution is it lack some third party plugins. 
