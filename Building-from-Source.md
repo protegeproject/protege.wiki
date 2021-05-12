@@ -1,6 +1,6 @@
 Details the steps necessary to download the Protege Desktop source code, and build a distribution from those sources.
 
-To follow this step-by-step guide, you must have [Maven](http://maven.apache.org/) and [Git](http://git-scm.com/) installed.
+To follow this step-by-step guide, you must have Java JDK 8, [Maven](http://maven.apache.org/), and [Git](http://git-scm.com/) installed.
 
 1) **Clone Protege** source code from Github. Type in a console:
 
