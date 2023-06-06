@@ -29,8 +29,8 @@ mvn clean package
 ```
 
 After the build completes, a Protege Desktop distribution will be available in the following directory:
-`protege/protege-desktop/target/protege-${version}-platform-independent/Protege-${version}`. As an example, you may find the distribution packages are at
-`protege-desktop/target/protege-5.1.1-SNAPSHOT-platform-independent/Protege-5.1.1-SNAPSHOT`
+`protege/protege-distribution/target/protege-${version}-platform-independent-bin/Protege-${version}`. As an example, you may find the distribution packages are at
+`protege-distribution/target/protege-5.1.1-SNAPSHOT-platform-independent/Protege-5.1.1-SNAPSHOT`
 
 In the end, you will get a structure for the protege folder, similar to this:
 ```
