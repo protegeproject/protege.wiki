@@ -14,25 +14,11 @@ To obtain PDE, in the top menu, select "Help" > "Install New Software".
 
 <img width="743" alt="install-new-software" src="https://user-images.githubusercontent.com/2140361/33655662-ff67339c-da73-11e7-84bc-8dda4d229779.png">
 
-Select Work with: "--All Available Sites--", in the search field enter "pde", check "Eclipse Plugin Development Tools".
+Select Work with: "--All Available Sites--", check everything under "Eclipse Plugin Development Tools".
 
 <img width="641" alt="install-pde" src="https://user-images.githubusercontent.com/2140361/33655887-ac266fa8-da74-11e7-9daf-b72c85ab99a8.png">
 
 Click "Next". Accept the license agreement and select "Finish". We will need to restart Eclipse (but can do it after installing other plugins).
-
-### 3. ANSI Escape in Console [optional]
-
-<del>([does not seem to work in MacOS High Sierra](https://bugs.eclipse.org/bugs/show_bug.cgi?id=525383))</del>
-
-This plugin can be used to display the coloured Protege log messages in Eclipse console, which are shown using ANSI encoding
-
-To install go to "Help" > "Eclipse Marketplace".
-
-<img width="744" alt="eclipse-marketplace" src="https://user-images.githubusercontent.com/2140361/33656023-120011c6-da75-11e7-99f4-939fbba07b02.png">
-
-Search for `ansi escape in console`. When found, click "Install" > accept the license > finish > restart Eclipse.
-
-<img width="671" alt="ansi-escape-in-console" src="https://user-images.githubusercontent.com/2140361/33656115-5ec295ce-da75-11e7-8fb6-49677268a21f.png">
 
 # Clone Protégé in Eclipse
 
