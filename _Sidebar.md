@@ -1,5 +1,6 @@
 ## Table of Content
 * [Building from Source](https://github.com/protegeproject/protege/wiki/Building-from-Source)
+* [Updating the bundled JRE](https://github.com/protegeproject/protege/wiki/Updating-the-bundled-JRE)
 * [Working in Eclipse](https://github.com/protegeproject/protege/wiki/Setup-in-Eclipse)
   * [Prerequisites](https://github.com/protegeproject/protege/wiki/Setup-in-Eclipse#prerequisites)
   * [Build the source code](https://github.com/protegeproject/protege/wiki/Setup-in-Eclipse#get-and-build-the-source-code)
