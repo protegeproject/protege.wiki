@@ -19,7 +19,7 @@ cd protege
 3) **Build Protege**. Type in a console:
 
 ```sh
-mvn clean package
+mvn -Prelease clean package
 ```
 
 After the build completes, Protégé Desktop packages will be available in the `protege/protege-desktop/target` directory. There will be four distinct packages, a platform-independent one (that does not include a Java Runtime Environment) and one for each of the following operating systems: GNU/Linux, macOS, and Windows.
@@ -31,7 +31,7 @@ The “Protégé Distribution” is a version of Protégé that comes with a set
 4. **Install the Protégé Desktop packages**. From the same directory as above, run:
 
 ```sh
-mvn install
+mvn -Prelease install
 ```
 
 This will install the freshly built packages for Protégé Desktop in your local Maven repository.
